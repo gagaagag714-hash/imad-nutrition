@@ -1,902 +1,808 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" id="htmlRoot">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>APEX LAB GYM | Human Performance Lab</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230A0C0E'/><text x='50%' y='62%' font-size='55' text-anchor='middle' fill='%2339FF14' font-family='sans-serif' font-weight='bold'>A</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@400;600;700;800&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <title>Imad Nutrition | المكملات الغذائية الأصلية في الجزائر</title>
+  <meta name="description" content="متجر Imad Nutrition لبيع المكملات الغذائية الأصلية في الجزائر. واي بروتين، كرياتين، ماس جينر، وفيتامينات. توصيل لـ 58 ولاية." />
+
+  <!-- أيقونة الموقع (Favicon) -->
+  <link rel="icon" type="image/jpeg" href="https://i.ibb.co/hRbg6jLT/business-facebook-com-20261229-105136-image.jpg" />
+  <link rel="apple-touch-icon" href="https://i.ibb.co/hRbg6jLT/business-facebook-com-20261229-105136-image.jpg" />
+
+  <!-- صورة وعنوان المشاركة عند إرسال الرابط (Open Graph / WhatsApp / Facebook) -->
+  <meta property="og:title" content="Imad Nutrition | المكملات الغذائية الأصلية" />
+  <meta property="og:description" content="مكملات غذائية أصلية - توصيل لـ 58 ولاية (للمنزل أو المكتب). اطلب الآن عبر واتساب!" />
+  <meta property="og:image" content="https://i.ibb.co/hRbg6jLT/business-facebook-com-20261229-105136-image.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Imad Nutrition | المكملات الغذائية الأصلية" />
+  <meta name="twitter:image" content="https://i.ibb.co/hRbg6jLT/business-facebook-com-20261229-105136-image.jpg" />
+
+  <!-- خطوط Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              red: '#E50914',
+              redHover: '#FF1F2A',
+              dark: '#0A0A0C',
+              card: '#121216',
+              border: 'rgba(255,255,255,0.08)'
+            }
+          },
+          fontFamily: {
+            ar: ['Cairo', 'sans-serif'],
+            fr: ['Montserrat', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
 
   <style>
-    :root {
-      --neon-primary: #39FF14;
-      --neon-secondary: #FF5F1F;
-      --bg-dark: #0A0C0E;
-      --bg-panel: rgba(16, 20, 25, 0.85);
-      --border-subtle: rgba(255, 255, 255, 0.09);
-      --text-main: #F3F4F6;
-      --text-muted: #9CA3AF;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
     body {
+      background-color: #0A0A0C;
+      color: #F4F4F5;
       font-family: 'Cairo', sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        radial-gradient(circle at 15% 20%, rgba(57, 255, 20, 0.07), transparent 40%),
-        radial-gradient(circle at 85% 75%, rgba(255, 95, 31, 0.07), transparent 40%);
-      background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
       overflow-x: hidden;
-      line-height: 1.6;
+    }
+    html[lang="fr"] body {
+      font-family: 'Montserrat', sans-serif;
     }
 
-    .hud-font { font-family: 'Orbitron', sans-serif; letter-spacing: 0.08em; }
-    .mono-font { font-family: 'JetBrains Mono', monospace; }
-    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
-
-    /* Glass Panels */
-    .glass-panel {
-      background: var(--bg-panel);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border-subtle);
-      position: relative;
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-    .glass-panel::before, .glass-panel::after {
-      content: ''; position: absolute; width: 8px; height: 8px;
-      border-color: var(--neon-primary); border-style: solid; pointer-events: none; opacity: 0.7;
-    }
-    .glass-panel::before { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
-    .glass-panel::after { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
-    .glass-panel:hover { border-color: rgba(57, 255, 20, 0.45); }
-
-    /* Buttons */
-    .btn-neon {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-      background: var(--neon-primary); color: #050709;
-      font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 0.92rem;
-      padding: 0.8rem 1.5rem; border: none; cursor: pointer; text-decoration: none;
-      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-      box-shadow: 0 0 20px rgba(57, 255, 20, 0.35);
-      transition: all 0.25s ease;
-    }
-    .btn-neon:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 0 28px rgba(57, 255, 20, 0.65); }
-
-    .btn-outline {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-      background: transparent; color: var(--text-main); font-weight: 700; font-size: 0.9rem;
-      padding: 0.78rem 1.4rem; border: 1px solid rgba(57, 255, 20, 0.5);
-      cursor: pointer; text-decoration: none; transition: all 0.25s ease;
-    }
-    .btn-outline:hover { background: rgba(57, 255, 20, 0.12); border-color: var(--neon-primary); color: var(--neon-primary); }
-
-    /* Top HUD Navbar */
-    .hud-nav {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(10, 12, 14, 0.92); backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle); padding: 0.85rem 0;
-    }
-    .hud-nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .brand-box { display: flex; align-items: center; gap: 0.85rem; }
-    .brand-title { font-size: 1.2rem; font-weight: 900; color: #fff; text-decoration: none; text-shadow: 0 0 12px rgba(57, 255, 20, 0.4); }
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.68rem;
-      padding: 0.28rem 0.6rem; background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1); color: var(--neon-primary); direction: ltr;
-    }
-    .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--neon-primary); box-shadow: 0 0 8px var(--neon-primary); animation: pulse 1.6s infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-
-    .nav-links { display: flex; align-items: center; gap: 1.35rem; list-style: none; }
-    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; font-weight: 700; transition: color 0.2s; }
-    .nav-links a:hover { color: var(--neon-primary); }
-
-    /* Sections */
-    .section-pad { padding: 4.5rem 0; }
-    .section-tag {
-      display: inline-block; font-size: 0.72rem; color: var(--neon-primary);
-      border: 1px solid rgba(57, 255, 20, 0.35); background: rgba(57, 255, 20, 0.08);
-      padding: 0.22rem 0.7rem; margin-bottom: 0.7rem; direction: ltr;
-    }
-    .section-title { font-size: clamp(1.65rem, 3.2vw, 2.35rem); font-weight: 900; margin-bottom: 0.45rem; }
-    .section-sub { color: var(--text-muted); max-width: 620px; font-size: 0.96rem; }
-
-    /* Hero & Muscle Lab */
-    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 2.25rem; align-items: center; padding: 3rem 0 4rem; }
-    .hero-headline { font-size: clamp(1.9rem, 4vw, 3.1rem); font-weight: 900; line-height: 1.22; margin: 0.85rem 0 1.15rem; }
-    .hero-headline span { color: var(--neon-primary); text-shadow: 0 0 22px rgba(57, 255, 20, 0.35); }
-    .metrics-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; margin: 1.75rem 0; }
-    .metric-card { padding: 0.9rem; background: rgba(255, 255, 255, 0.03); border-right: 2px solid var(--neon-primary); }
-    .metric-val { font-size: 1.35rem; font-weight: 800; color: #fff; }
-    .metric-lbl { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.15rem; }
-
-    .lab-console { display: grid; grid-template-columns: 215px 1fr; gap: 1.2rem; padding: 1.35rem; align-items: center; }
-    .svg-stage {
-      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: radial-gradient(circle at center, rgba(57, 255, 20, 0.06), transparent 70%);
-      border: 1px dashed rgba(255, 255, 255, 0.14); padding: 0.85rem 0.4rem;
-    }
-    .scan-line {
-      position: absolute; left: 0; right: 0; height: 2px;
-      background: linear-gradient(90deg, transparent, var(--neon-primary), transparent);
-      opacity: 0.5; animation: scan 3.5s linear infinite; pointer-events: none;
-    }
-    @keyframes scan { 0%, 100% { top: 6%; } 50% { top: 92%; } }
-    .muscle-svg { width: 175px; height: auto; overflow: visible; }
-    .muscle-group { cursor: pointer; transition: all 0.25s ease; }
-    .muscle-group path, .muscle-group rect, .muscle-group polygon {
-      fill: rgba(255, 255, 255, 0.07); stroke: rgba(255, 255, 255, 0.35); stroke-width: 1.2; transition: all 0.25s ease;
-    }
-    .muscle-group:hover path, .muscle-group:hover rect, .muscle-group:hover polygon {
-      fill: rgba(255, 95, 31, 0.45); stroke: var(--neon-secondary); filter: drop-shadow(0 0 8px var(--neon-secondary));
-    }
-    .muscle-group.active path, .muscle-group.active rect, .muscle-group.active polygon {
-      fill: rgba(57, 255, 20, 0.45); stroke: var(--neon-primary); filter: drop-shadow(0 0 10px var(--neon-primary));
+    /* خلفية الواجهة الرئيسية */
+    .hero-bg {
+      background-image:
+        linear-gradient(180deg, rgba(10,10,12,0.72) 0%, rgba(10,10,12,0.82) 60%, #0A0A0C 100%),
+        url('https://i.ibb.co/MkyJtq55/Gemini-Generated-Image-0c59f8490f24112a.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
     }
 
-    .muscle-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.85rem; }
-    .m-pill {
-      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text-muted); font-family: 'Cairo', sans-serif; font-size: 0.76rem; font-weight: 700;
-      padding: 0.25rem 0.6rem; cursor: pointer; transition: all 0.2s;
+    /* تأثير البطاقة الاحترافية البارزة */
+    .product-card {
+      background: linear-gradient(160deg, rgba(24,24,30,0.95) 0%, rgba(14,14,18,0.98) 100%);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease;
     }
-    .m-pill:hover { border-color: var(--neon-secondary); color: #fff; }
-    .m-pill.active { background: rgba(57, 255, 20, 0.18); border-color: var(--neon-primary); color: var(--neon-primary); }
-
-    .inspector-box { display: flex; flex-direction: column; gap: 0.8rem; }
-    .inspector-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.5rem; }
-    .inspector-title { font-size: 1.2rem; font-weight: 900; color: var(--neon-primary); }
-    .machine-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
-    .machine-list li {
-      font-size: 0.82rem; padding: 0.4rem 0.6rem; background: rgba(255, 255, 255, 0.03);
-      border-right: 2px solid var(--neon-secondary); display: flex; align-items: center; justify-content: space-between;
+    .product-card:hover {
+      transform: translateY(-8px) scale(1.015);
+      border-color: rgba(229, 9, 20, 0.65);
+      box-shadow: 0 22px 45px -12px rgba(229, 9, 20, 0.25), 0 0 0 1px rgba(229, 9, 20, 0.2);
     }
-    .protocol-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; font-size: 0.78rem; }
-    .meta-item { background: rgba(0, 0, 0, 0.4); padding: 0.5rem; border: 1px solid var(--border-subtle); }
-    .meta-item span { display: block; color: var(--text-muted); font-size: 0.68rem; }
 
-    /* Training Labs Grid */
-    .labs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin-top: 2.2rem; }
-    .lab-card { padding: 1.8rem 1.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; }
-    .lab-card:hover { transform: translateY(-4px); }
-    .lab-code { font-size: 0.72rem; color: var(--neon-secondary); font-weight: 700; }
-    .lab-card h3 { font-size: 1.25rem; font-weight: 900; margin: 0.3rem 0 0.55rem; }
-    .lab-card p { color: var(--text-muted); font-size: 0.9rem; }
-    .lab-specs { list-style: none; border-top: 1px solid var(--border-subtle); padding-top: 0.9rem; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.82rem; }
-    .lab-specs li::before { content: '▹ '; color: var(--neon-primary); font-weight: bold; }
-
-    /* QR Pass Generator */
-    .pass-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2.2rem; align-items: stretch; }
-    .form-panel { padding: 1.85rem; display: flex; flex-direction: column; gap: 1.1rem; }
-    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
-    .form-group label { font-size: 0.86rem; font-weight: 700; color: #E5E7EB; }
-    .form-control {
-      background: rgba(5, 7, 9, 0.9); border: 1px solid rgba(255, 255, 255, 0.16); color: #fff;
-      font-family: 'Cairo', sans-serif; font-size: 0.92rem; padding: 0.75rem 0.95rem; outline: none;
+    /* حركة تكبير البطاقة عند فتحها */
+    @keyframes cardExpand {
+      from { opacity: 0; transform: scale(0.86) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .form-control:focus { border-color: var(--neon-primary); }
-    .days-selector { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
-    .day-btn {
-      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text-muted); font-family: 'Cairo', sans-serif; font-weight: 700; padding: 0.65rem; cursor: pointer;
+    .animate-card-expand {
+      animation: cardExpand 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    .day-btn.active { background: rgba(57, 255, 20, 0.16); border-color: var(--neon-primary); color: var(--neon-primary); }
 
-    .vip-card {
-      background: linear-gradient(145deg, #11161D 0%, #090B0E 100%);
-      border: 1px solid var(--neon-primary); box-shadow: 0 0 30px rgba(57, 255, 20, 0.15);
-      padding: 1.65rem; position: relative; height: 100%; display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .vip-card::before {
-      content: 'ACCESS GRANTED // VIP TRIAL'; position: absolute; top: 12px; left: 16px;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--neon-primary); opacity: 0.8;
-    }
-    .vip-header { border-bottom: 1px dashed rgba(255, 255, 255, 0.16); padding-bottom: 0.85rem; margin-bottom: 1.1rem; }
-    .vip-gym { font-size: 1.15rem; font-weight: 900; color: #fff; }
-    .vip-body { display: grid; grid-template-columns: 1fr auto; gap: 1.1rem; align-items: center; }
-    .vip-info-row { margin-bottom: 0.65rem; }
-    .vip-info-row span { display: block; font-size: 0.7rem; color: var(--text-muted); }
-    .vip-info-row strong { font-size: 1rem; color: #fff; }
-    .qr-frame { background: #fff; padding: 0.5rem; border: 2px solid var(--neon-primary); width: 124px; height: 124px; display: flex; align-items: center; justify-content: center; }
-    .vip-footer { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px dashed rgba(255, 255, 255, 0.16); display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }
-
-    /* Gym Code & Pricing */
-    .code-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.15rem; margin-top: 2rem; }
-    .code-item { padding: 1.35rem; background: rgba(255, 255, 255, 0.02); border-top: 2px solid var(--neon-secondary); }
-    .code-num { font-size: 1.4rem; font-weight: 800; color: var(--neon-secondary); margin-bottom: 0.4rem; }
-
-    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin-top: 2.2rem; }
-    .plan-card { padding: 1.85rem 1.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.35rem; }
-    .plan-card.featured { border-color: var(--neon-primary); background: linear-gradient(180deg, rgba(57, 255, 20, 0.08) 0%, #0D1014 100%); }
-    .plan-price { font-size: 2rem; font-weight: 900; color: var(--neon-primary); margin: 0.4rem 0; }
-    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.88rem; color: #D1D5DB; }
-    .plan-features li::before { content: '✓ '; color: var(--neon-primary); font-weight: 900; }
-
-    /* Admin Panel (#admin) */
-    .admin-section { display: none; padding: 3rem 0; }
-    .admin-section.open { display: block; }
-    .admin-box { background: #11151B; border: 1px solid var(--neon-secondary); padding: 1.75rem; }
-    .admin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.25rem 0; }
-
-    /* Footer & Floating WA */
-    footer { border-top: 1px solid var(--border-subtle); background: #060809; padding: 2.75rem 0 2rem; margin-top: 2rem; }
-    .footer-grid { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
-    .floating-wa {
-      position: fixed; bottom: 1.4rem; left: 1.4rem; z-index: 99; background: #25D366; color: #050709;
-      width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 6px 24px rgba(37, 211, 102, 0.45); text-decoration: none; transition: transform 0.25s ease;
-    }
-    .floating-wa:hover { transform: scale(1.08); }
-
-    @media (max-width: 992px) {
-      .hero-grid, .pass-grid, .labs-grid, .pricing-grid, .admin-grid { grid-template-columns: 1fr; }
-      .code-grid { grid-template-columns: repeat(2, 1fr); }
-      .nav-links { display: none; }
-    }
-    @media (max-width: 600px) {
-      .lab-console, .code-grid, .vip-body { grid-template-columns: 1fr; }
-      .qr-frame { margin: 0 auto; }
-      .status-pill { display: none; }
-    }
+    /* شريط تمرير أنيق */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0A0A0C; }
+    ::-webkit-scrollbar-thumb { background: #2A2A32; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #E50914; }
   </style>
 </head>
-<body>
+<body class="antialiased selection:bg-brand-red selection:text-white">
 
-  <!-- 1. TOP HUD NAVIGATION BAR -->
-  <header class="hud-nav">
-    <div class="container hud-nav-inner">
-      <div class="brand-box">
-        <a href="#" class="brand-title hud-font" id="navGymName">APEX LAB GYM</a>
-        <div class="status-pill mono-font">
-          <span class="pulse-dot"></span>
-          <span>LAB STATUS: OPTIMAL • 42% CAPACITY</span>
+  <!-- الشريط العلوي (Navbar) -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-[#0A0A0C]/80 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <!-- الشعار والاسم -->
+      <a href="#" class="flex items-center gap-3 group">
+        <img src="https://i.ibb.co/hRbg6jLT/business-facebook-com-20261229-105136-image.jpg"
+             alt="Imad Nutrition Logo"
+             class="w-12 h-12 rounded-full object-cover border-2 border-brand-red shadow-lg shadow-brand-red/20 group-hover:scale-105 transition" />
+        <div>
+          <span class="block text-lg sm:text-xl font-black tracking-wide text-white leading-none">
+            IMAD <span class="text-brand-red">NUTRITION</span>
+          </span>
+          <span class="block text-[11px] text-zinc-400 tracking-wider mt-1" data-i18n="tagline">
+            SPORT • SANTÉ • PERFORMANCE
+          </span>
         </div>
-      </div>
+      </a>
 
-      <ul class="nav-links">
-        <li><a href="#muscle-lab">مختبر العضلات</a></li>
-        <li><a href="#training-labs">البرامج التدريبية</a></li>
-        <li><a href="#qr-pass">بطاقة الدخول QR</a></li>
-        <li><a href="#gym-code">ميثاق القاعة</a></li>
-        <li><a href="#pricing">الاشتراكات</a></li>
-      </ul>
+      <!-- روابط سريعة -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-zinc-300">
+        <a href="#featured" class="hover:text-white transition" data-i18n="nav_featured">المنتج الرئيسي</a>
+        <a href="#products" class="hover:text-white transition" data-i18n="nav_products">المنتجات</a>
+        <a href="#features" class="hover:text-white transition" data-i18n="nav_features">المميزات</a>
+        <a href="#social" class="hover:text-white transition" data-i18n="nav_contact">تواصل معنا</a>
+      </nav>
 
-      <div style="display: flex; gap: 0.5rem; align-items: center;">
-        <a href="#admin" onclick="openAdminPanel()" class="btn-outline" style="padding: 0.55rem 0.85rem; font-size: 0.78rem;">الإدارة</a>
-        <a href="#qr-pass" class="btn-neon" style="padding: 0.65rem 1.15rem; font-size: 0.85rem;">احجز حصتك التجريبية</a>
+      <!-- تبديل اللغة + واتساب -->
+      <div class="flex items-center gap-2.5">
+        <button id="langToggle"
+                onclick="toggleLanguage()"
+                class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-bold text-white transition">
+          FR
+        </button>
+        <a href="https://wa.me/213556424974" target="_blank" rel="noopener"
+           class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-red hover:bg-brand-redHover text-white text-sm font-bold shadow-lg shadow-brand-red/25 transition">
+          <span data-i18n="nav_whatsapp">اطلب عبر واتساب</span>
+        </a>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- 2. HERO & INTERACTIVE MUSCLE LAB -->
-    <section id="muscle-lab" class="container hero-grid">
-      <div>
-        <span class="section-tag mono-font">SYSTEM // HUMAN PERFORMANCE LAB v2.6</span>
-        <h1 class="hero-headline" id="heroTagline">
-          هنا لا نتمرن عشوائياً.. هنا <span>نُعيد هندسة الأداء البشري</span>.
+  <!-- الواجهة الرئيسية (Hero) + منتج رئيسي بارز دائماً -->
+  <section id="featured" class="hero-bg relative pt-28 pb-16 sm:pt-36 sm:pb-24 min-h-[92vh] flex items-center">
+    <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0C] via-transparent to-transparent pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 w-full grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- النص الترحيبي -->
+      <div class="lg:col-span-7 text-center lg:text-start">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-red/15 border border-brand-red/40 text-brand-red text-xs sm:text-sm font-bold mb-6">
+          <span class="w-2 h-2 rounded-full bg-brand-red animate-pulse"></span>
+          <span data-i18n="hero_badge">توصيل لـ 58 ولاية • للمنزل والمكتب</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.18] mb-5" data-i18n="hero_title">
+          وقودك الحقيقي لبناء العضلات <span class="text-brand-red">والأداء العالي</span>
         </h1>
-        <p class="section-sub">
-          بيئة تدريبية متكاملة تجمع بين أحدث أجهزة الميكانيكا الحيوية (Biomechanics) وبروتوكولات التضخيم والتنشيف المبنية على قياسات دقيقة.
+
+        <p class="text-base sm:text-lg text-zinc-300 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed" data-i18n="hero_desc">
+          نوفر لك أهم المكملات الغذائية الأساسية لرياضة كمال الأجسام من شركات عالمية أصلية، مع خدمة استشارة وتأكيد السعر مباشرة عبر واتساب.
         </p>
 
-        <div class="metrics-strip">
-          <div class="metric-card">
-            <div class="metric-val hud-font">48</div>
-            <div class="metric-lbl">جهاز ميكانيكي احترافي</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-val hud-font">1200 m²</div>
-            <div class="metric-lbl">مساحة تدريب واستشفاء</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-val hud-font">24/7</div>
-            <div class="metric-lbl">تهوية وتكييف مركزي</div>
-          </div>
-        </div>
-
-        <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
-          <a href="#qr-pass" class="btn-neon">استخرج بطاقة دخولك المجانية</a>
-          <a href="#pricing" class="btn-outline">استكشف باقات الاشتراك</a>
-        </div>
-      </div>
-
-      <!-- Interactive Muscle Lab Console -->
-      <div class="glass-panel lab-console">
-        <div class="svg-stage">
-          <div class="scan-line"></div>
-          <div class="mono-font" style="font-size: 0.65rem; color: var(--neon-primary); margin-bottom: 0.45rem;">[CLICK MUSCLE ZONE]</div>
-
-          <svg class="muscle-svg" viewBox="0 0 220 430" xmlns="http://www.w3.org/2000/svg">
-            <g stroke="rgba(255,255,255,0.18)" stroke-width="1" fill="none">
-              <circle cx="110" cy="34" r="20" />
-              <path d="M98 54 L122 54 L126 68 L94 68 Z" />
-              <path d="M62 74 L158 74 L148 195 L72 195 Z" stroke-dasharray="3 3" />
-              <line x1="110" y1="54" x2="110" y2="395" stroke-dasharray="2 4" />
-            </g>
-            <g class="muscle-group" data-muscle="shoulders">
-              <path d="M65 72 Q46 76 44 102 L64 106 L72 80 Z" />
-              <path d="M155 72 Q174 76 176 102 L156 106 L148 80 Z" />
-            </g>
-            <g class="muscle-group active" data-muscle="chest">
-              <path d="M74 78 L108 82 L108 118 L72 114 Z" />
-              <path d="M146 78 L112 82 L112 118 L148 114 Z" />
-            </g>
-            <g class="muscle-group" data-muscle="back">
-              <polygon points="65,112 73,118 77,164 67,152" />
-              <polygon points="155,112 147,118 143,164 153,152" />
-            </g>
-            <g class="muscle-group" data-muscle="arms">
-              <rect x="40" y="108" width="20" height="44" rx="6" />
-              <rect x="36" y="156" width="18" height="46" rx="5" />
-              <rect x="160" y="108" width="20" height="44" rx="6" />
-              <rect x="166" y="156" width="18" height="46" rx="5" />
-            </g>
-            <g class="muscle-group" data-muscle="abs">
-              <rect x="86" y="123" width="21" height="17" rx="3" />
-              <rect x="113" y="123" width="21" height="17" rx="3" />
-              <rect x="86" y="144" width="21" height="17" rx="3" />
-              <rect x="113" y="144" width="21" height="17" rx="3" />
-              <rect x="88" y="165" width="19" height="18" rx="3" />
-              <rect x="113" y="165" width="19" height="18" rx="3" />
-            </g>
-            <g class="muscle-group" data-muscle="legs">
-              <path d="M74 202 L106 202 L102 292 L76 292 Z" />
-              <path d="M114 202 L146 202 L144 292 L118 292 Z" />
-              <path d="M78 300 L101 300 L97 386 L81 386 Z" />
-              <path d="M119 300 L142 300 L139 386 L123 386 Z" />
-            </g>
-          </svg>
-        </div>
-
-        <div class="inspector-box">
-          <div class="muscle-pills" id="musclePills"></div>
-          <div class="inspector-header">
-            <div>
-              <div class="mono-font" style="font-size: 0.65rem; color: var(--text-muted);">BIOMECHANICS INSPECTOR</div>
-              <h2 class="inspector-title" id="inspTitle">عضلات الصدر (CHEST)</h2>
-            </div>
-            <span class="mono-font" style="font-size: 0.7rem; color: var(--neon-secondary);" id="inspCode">ZONE // 01</span>
-          </div>
-          <div>
-            <div style="font-size: 0.76rem; color: var(--text-muted); margin-bottom: 0.35rem;">الأجهزة المتوفرة في المختبر:</div>
-            <ul class="machine-list" id="inspMachines"></ul>
-          </div>
-          <div class="protocol-meta">
-            <div class="meta-item">
-              <span>التركيز التشريحي</span>
-              <strong id="inspFocus">-</strong>
-            </div>
-            <div class="meta-item">
-              <span>البروتوكول الموصى به</span>
-              <strong class="mono-font" id="inspSets" style="color: var(--neon-primary);">-</strong>
-            </div>
-          </div>
-          <a href="#qr-pass" class="btn-neon" style="width: 100%; padding: 0.65rem; font-size: 0.84rem;">
-            احجز حصة تجريبية مركزة لهذه العضلة
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+          <a href="#products"
+             class="px-7 py-3.5 rounded-2xl bg-brand-red hover:bg-brand-redHover text-white font-extrabold text-sm sm:text-base shadow-xl shadow-brand-red/30 transition transform hover:-translate-y-0.5"
+             data-i18n="hero_cta_browse">
+            تصفح المنتجات
+          </a>
+          <a href="https://wa.me/213556424974?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D8%AD%D9%88%D9%84%20%D8%A7%D9%84%D9%85%D9%83%D9%85%D9%84%D8%A7%D8%AA"
+             target="_blank" rel="noopener"
+             class="px-7 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/20 text-white font-bold text-sm sm:text-base transition"
+             data-i18n="hero_cta_wa">
+            استشارة مجانية عبر واتساب
           </a>
         </div>
       </div>
-    </section>
 
-    <!-- 3. TRAINING LABS (PROGRAMS GRID) -->
-    <section id="training-labs" class="section-pad container">
-      <span class="section-tag mono-font">TRAINING MODULES // 03 LABS</span>
-      <h2 class="section-title">مختبرات التدريب المتخصصة</h2>
-      <p class="section-sub">برامج مصممة وفق أهداف فسيولوجية واضحة لضمان أقصى استجابة عضلية واستشفاء سريع.</p>
-
-      <div class="labs-grid">
-        <article class="glass-panel lab-card">
-          <div>
-            <span class="lab-code mono-font">LAB 01 // HYPERTROPHY & POWER</span>
-            <h3>STRENGTH LAB — مختبر القوة والتضخيم</h3>
-            <p>مجهز بأحدث راكات الأوزان الحرة وأجهزة الـ Plate-Loaded مع زوايا تحميل دقيقة لعزل الألياف العضلية دون إجهاد المفاصل.</p>
+      <!-- المنتج الرئيسي البارز دائماً في الواجهة -->
+      <div class="lg:col-span-5">
+        <div id="heroFeaturedCard"
+             onclick="openProductModal(1)"
+             class="cursor-pointer group relative rounded-3xl p-5 sm:p-6 bg-zinc-900/75 backdrop-blur-xl border border-brand-red/40 shadow-2xl shadow-brand-red/20 hover:border-brand-red transition duration-300">
+          <div class="absolute -top-3.5 start-6 px-3.5 py-1 rounded-full bg-brand-red text-white text-xs font-extrabold tracking-wide shadow-lg"
+               data-i18n="featured_badge">
+            ★ المنتج الرئيسي • الأكثر طلباً
           </div>
-          <ul class="lab-specs">
-            <li>أجهزة Hammer Strength & Eleiko المعتمدة</li>
-            <li>تتبع التطور في الأوزان (Progressive Overload)</li>
-            <li>منطقة رفع أثقال أولمبية بأرضيات ممتصة للصدمات</li>
-          </ul>
-        </article>
 
-        <article class="glass-panel lab-card">
-          <div>
-            <span class="lab-code mono-font">LAB 02 // METABOLIC ENGINE</span>
-            <h3>CONDITIONING LAB — مختبر اللياقة وحرق الدهون</h3>
-            <p>تدريبات عالية الكثافة (HIIT) لتحسين كفاءة القلب والأوعية الدموية ورفع معدل الأيض وحرق الدهون العنيدة.</p>
+          <div class="relative overflow-hidden rounded-2xl bg-zinc-950/90 aspect-[4/3] mb-5 flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=900&q=80"
+                 alt="Whey Protein"
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+            <span class="absolute bottom-3 start-3 px-3 py-1 rounded-lg bg-black/70 backdrop-blur-md border border-white/15 text-xs font-bold text-zinc-200"
+                  data-i18n="price_by_brand">
+              السعر حسب الشركة
+            </span>
           </div>
-          <ul class="lab-specs">
-            <li>أجهزة SkiErg و Assault Bikes ومضمار جري داخلي</li>
-            <li>حصص جماعية بنظام مراقبة نبضات القلب</li>
-            <li>برامج تنشيف متدرجة تحافظ على الكتلة العضلية</li>
-          </ul>
-        </article>
 
-        <article class="glass-panel lab-card">
-          <div>
-            <span class="lab-code mono-font">LAB 03 // BIO-REGENERATION</span>
-            <h3>RECOVERY LAB — مختبر الاستشفاء العضلي</h3>
-            <p>لأن النمو العضلي يحدث خارج وقت التمرين؛ نوفر بيئة استشفاء متكاملة لتقليل الالتهابات وتسريع العودة للأداء الأقصى.</p>
+          <h2 class="text-2xl font-black text-white mb-2 group-hover:text-brand-red transition" data-i18n="feat_title">
+            واي بروتين (Whey Protein)
+          </h2>
+          <p class="text-sm text-zinc-300 leading-relaxed mb-5" data-i18n="feat_desc">
+            الأساس اليومي لتغطية احتياجك من البروتين، متوفر بنكهات الشوكولاتة والفانيليا بأحجام متعددة حسب الشركة.
+          </p>
+
+          <div class="flex items-center justify-between pt-4 border-t border-white/10">
+            <span class="text-xs sm:text-sm font-bold text-zinc-300" data-i18n="click_to_expand">
+              اضغط لتكبير البطاقة والطلب
+            </span>
+            <span class="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-brand-red text-white text-xs sm:text-sm font-bold group-hover:bg-brand-redHover transition"
+                  data-i18n="btn_details">
+              عرض التفاصيل
+            </span>
           </div>
-          <ul class="lab-specs">
-            <li>منطقة إطالات حركية (Mobility) وفك العقد العضلية</li>
-            <li>ساونا جافة وغرف بخار لتنشيط الدورة الدموية</li>
-            <li>ركن تغذية ومكملات استشفاء فورية بعد الحصة</li>
-          </ul>
-        </article>
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 4. INTERACTIVE QR TRIAL PASS GENERATOR -->
-    <section id="qr-pass" class="section-pad container">
-      <span class="section-tag mono-font">LEAD ENGINE // INSTANT ACCESS</span>
-      <h2 class="section-title">استخرج بطاقة الدخول الرقمية (QR Trial Pass)</h2>
-      <p class="section-sub">أدخل بياناتك التدريبية لتوليد تصريح دخول مجاني فوري صالح لحصة تجريبية وتقييم بدني شامل في القاعة.</p>
-
-      <div class="pass-grid">
-        <form class="glass-panel form-panel" id="passForm">
-          <div class="form-group">
-            <label for="visitorName">الاسم الكامل للمتدرب *</label>
-            <input type="text" id="visitorName" class="form-control" placeholder="مثال: أمين بن علي" required />
-          </div>
-
-          <div class="form-group">
-            <label for="visitorGoal">الهدف التدريبي الأساسي</label>
-            <select id="visitorGoal" class="form-control">
-              <option value="تضخيم عضلي وبناء الكتلة">تضخيم عضلي وبناء الكتلة (Hypertrophy)</option>
-              <option value="تنشيف وحرق الدهون">تنشيف وحرق الدهون (Fat Loss)</option>
-              <option value="لياقة عامة وقوة بدنية">لياقة عامة وقوة بدنية (Conditioning)</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label>عدد أيام التدريب الأسبوعية</label>
-            <div class="days-selector" id="daysSelector">
-              <button type="button" class="day-btn" data-days="3 أيام / أسبوع">3 أيام</button>
-              <button type="button" class="day-btn active" data-days="4 أيام / أسبوع">4 أيام</button>
-              <button type="button" class="day-btn" data-days="5 أيام / أسبوع">5 أيام</button>
-            </div>
-          </div>
-
-          <button type="submit" class="btn-neon" style="width: 100%; margin-top: 0.4rem;">
-            توليد بطاقة الدخول الرقمية
-          </button>
-        </form>
-
+  <!-- شريط المميزات (Trust Bar) -->
+  <section id="features" class="border-y border-white/10 bg-[#0E0E12]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center sm:text-start">
+      <div class="flex flex-col sm:flex-row items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-brand-red/15 border border-brand-red/30 flex items-center justify-center text-brand-red font-black text-xl">✓</div>
         <div>
-          <div class="vip-card" id="vipCard">
-            <div class="vip-header">
-              <div class="mono-font" style="font-size: 0.68rem; color: var(--neon-primary);">DIGITAL ATHLETE CREDENTIAL</div>
-              <div class="vip-gym hud-font" id="passGymName">APEX LAB GYM</div>
-            </div>
-
-            <div class="vip-body">
-              <div>
-                <div class="vip-info-row">
-                  <span>اسم المتدرب / ATHLETE</span>
-                  <strong id="passHolder">زائر جديد (GUEST)</strong>
-                </div>
-                <div class="vip-info-row">
-                  <span>البروتوكول المختار / PROTOCOL</span>
-                  <strong id="passGoal" style="color: var(--neon-primary);">تضخيم عضلي وبناء الكتلة</strong>
-                </div>
-                <div class="vip-info-row" style="margin-bottom: 0;">
-                  <span>الجدول الأسبوعي / FREQUENCY</span>
-                  <strong id="passDays">4 أيام / أسبوع</strong>
-                </div>
-              </div>
-
-              <div class="qr-frame">
-                <div id="qrcode"></div>
-              </div>
-            </div>
-
-            <div class="vip-footer">
-              <div>
-                <span class="mono-font" style="font-size: 0.68rem; color: var(--text-muted); display: block;">PASS ID</span>
-                <strong class="mono-font" id="passId" style="color: var(--neon-secondary); font-size: 1rem;">#LAB-4920</strong>
-              </div>
-
-              <a href="#" id="whatsappConfirmBtn" target="_blank" rel="noopener" class="btn-neon" style="padding: 0.65rem 1.15rem; font-size: 0.84rem;">
-                إرسال وتأكيد الحجز عبر واتساب
-              </a>
-            </div>
-          </div>
+          <h3 class="text-sm font-extrabold text-white" data-i18n="trust_1_t">منتجات أصلية</h3>
+          <p class="text-xs text-zinc-400" data-i18n="trust_1_d">من شركات عالمية موثوقة</p>
         </div>
       </div>
-    </section>
-
-    <!-- 5. THE GYM CODE -->
-    <section id="gym-code" class="section-pad container">
-      <span class="section-tag mono-font">CULTURE & DISCIPLINE // 04 RULES</span>
-      <h2 class="section-title">ميثاق القاعة (THE GYM CODE)</h2>
-      <p class="section-sub">الانضباط هو ما يفصل بين مجرد الحضور وصناعة النتائج الحقيقية.</p>
-
-      <div class="code-grid">
-        <div class="glass-panel code-item">
-          <div class="code-num hud-font">01</div>
-          <h3 style="margin-bottom: 0.35rem;">أعد الأوزان لمكانها</h3>
-          <p style="font-size: 0.86rem; color: var(--text-muted);">القوة الحقيقية تبدأ باحترام المكان وزملائك المتدربين بعد كل مجموعة.</p>
-        </div>
-        <div class="glass-panel code-item">
-          <div class="code-num hud-font">02</div>
-          <h3 style="margin-bottom: 0.35rem;">المنشفة إلزامية</h3>
-          <p style="font-size: 0.86rem; color: var(--text-muted);">الحفاظ على نظافة المقاعد والأجهزة معيار أساسي في بيئة الأداء الاحترافية.</p>
-        </div>
-        <div class="glass-panel code-item">
-          <div class="code-num hud-font">03</div>
-          <h3 style="margin-bottom: 0.35rem;">لا أعذار.. فقط استمرارية</h3>
-          <p style="font-size: 0.86rem; color: var(--text-muted);">النتائج تُبنى بالتراكم الأسبوعي والالتزام بالخطة وليس بالحماس المؤقت.</p>
-        </div>
-        <div class="glass-panel code-item">
-          <div class="code-num hud-font">04</div>
-          <h3 style="margin-bottom: 0.35rem;">اترك الغرور عند الباب</h3>
-          <p style="font-size: 0.86rem; color: var(--text-muted);">الأداء الصحيح والمدى الحركي الكامل أهم دائماً من رفع أوزان عشوائية.</p>
+      <div class="flex flex-col sm:flex-row items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-brand-red/15 border border-brand-red/30 flex items-center justify-center text-brand-red font-black text-xl">58</div>
+        <div>
+          <h3 class="text-sm font-extrabold text-white" data-i18n="trust_2_t">توصيل لكل الولايات</h3>
+          <p class="text-xs text-zinc-400" data-i18n="trust_2_d">للمنزل أو المكتب (Stop Desk)</p>
         </div>
       </div>
-    </section>
-
-    <!-- 6. PRICING PLANS -->
-    <section id="pricing" class="section-pad container">
-      <span class="section-tag mono-font">MEMBERSHIP TIERS // NO HIDDEN FEES</span>
-      <h2 class="section-title">باقات الاشتراك والعضوية</h2>
-      <p class="section-sub">اختر الباقة المناسبة لجدولك التدريبي وابدأ رحلة التحول البدني اليوم.</p>
-      <div class="pricing-grid" id="pricingGrid"></div>
-    </section>
-
-    <!-- 7. OWNER ADMIN PANEL (#admin) -->
-    <section id="admin" class="admin-section container">
-      <div class="admin-box">
-        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.8rem;">
-          <div>
-            <span class="mono-font" style="font-size: 0.7rem; color: var(--neon-secondary);">OWNER CONTROL PANEL</span>
-            <h3 style="font-size: 1.3rem;">لوحة تحكم مدير الصالة (تعديل مباشر)</h3>
-          </div>
-          <button type="button" onclick="closeAdminPanel()" class="btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">إغلاق ✕</button>
+      <div class="flex flex-col sm:flex-row items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-brand-red/15 border border-brand-red/30 flex items-center justify-center text-brand-red font-black text-xl">💬</div>
+        <div>
+          <h3 class="text-sm font-extrabold text-white" data-i18n="trust_3_t">أسعار حسب الشركة</h3>
+          <p class="text-xs text-zinc-400" data-i18n="trust_3_d">تأكيد سريع عبر واتساب</p>
         </div>
-        <form onsubmit="addNewPlanFromAdmin(event)" class="admin-grid">
-          <input type="text" id="admPlanName" class="form-control" placeholder="اسم الباقة (مثال: باقة 6 أشهر)" required>
-          <input type="text" id="admPlanPrice" class="form-control" placeholder="السعر (مثال: 20,000)" required>
-          <input type="text" id="admPlanDur" class="form-control" placeholder="المدة (مثال: 6 أشهر)" required>
-          <input type="text" id="admPlanFeat" class="form-control" style="grid-column: 1 / -1;" placeholder="المميزات مفصولة بفاصلة (مثال: دخول غير محدود, متابعة مدرب, ساونا)" required>
-          <button type="submit" class="btn-neon" style="grid-column: 1 / -1;">+ إضافة الباقة فوراً للموقع</button>
-        </form>
       </div>
-    </section>
-  </main>
+      <div class="flex flex-col sm:flex-row items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-brand-red/15 border border-brand-red/30 flex items-center justify-center text-brand-red font-black text-xl">⚡</div>
+        <div>
+          <h3 class="text-sm font-extrabold text-white" data-i18n="trust_4_t">استشارة رياضية</h3>
+          <p class="text-xs text-zinc-400" data-i18n="trust_4_d">اختر المكمل المناسب لهدفك</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <!-- 8. FOOTER -->
-  <footer>
-    <div class="container footer-grid">
+  <!-- قسم المنتجات والتصنيفات -->
+  <section id="products" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
       <div>
-        <div class="brand-title hud-font" id="footerGymName" style="margin-bottom: 0.35rem;">APEX LAB GYM</div>
-        <p style="font-size: 0.86rem; color: var(--text-muted);">
-          📍 <a href="#" id="footerMapLink" target="_blank" rel="noopener" style="color: var(--neon-primary); text-decoration: none;">الجزائر العاصمة - باب الزوار</a>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-brand-red" data-i18n="catalog_eyebrow">
+          المنتجات الأساسية
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-white mt-1.5" data-i18n="catalog_title">
+          اكتشف مكملاتنا الغذائية
+        </h2>
+        <p class="text-sm text-zinc-400 mt-2" data-i18n="catalog_sub">
+          اضغط على أي منتج لتكبير البطاقة ومعرفة التفاصيل وطلب السعر حسب الشركة عبر واتساب.
         </p>
       </div>
+    </div>
 
-      <div style="font-size: 0.86rem; color: var(--text-muted);">
-        <strong style="color: #fff; display: block; margin-bottom: 0.2rem;">أوقات العمل الرسمية:</strong>
-        السبت إلى الخميس: <span class="mono-font" style="color: var(--neon-primary);">06:00 - 23:00</span> | الجمعة: <span class="mono-font">14:00 - 22:00</span>
+    <!-- فلتر التصنيفات -->
+    <div id="categoryFilters" class="flex flex-wrap gap-2.5 mb-10"></div>
+
+    <!-- شبكة المنتجات -->
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"></div>
+  </section>
+
+  <!-- الفوتر والتواصل الاجتماعي -->
+  <footer id="social" class="border-t border-white/10 bg-[#070709] pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <img src="https://i.ibb.co/hRbg6jLT/business-facebook-com-20261229-105136-image.jpg"
+                 alt="Imad Nutrition"
+                 class="w-12 h-12 rounded-full object-cover border-2 border-brand-red" />
+            <span class="text-xl font-black text-white">IMAD <span class="text-brand-red">NUTRITION</span></span>
+          </div>
+          <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="footer_about">
+            وجهتك للمكملات الغذائية الأصلية في الجزائر. خدمة توصيل متوفرة إلى 58 ولاية للمنزل أو المكتب.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-extrabold text-white mb-4" data-i18n="footer_order">للطلب والاستفسار</h4>
+          <a href="https://wa.me/213556424974" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 text-lg font-black text-white hover:text-brand-red transition" dir="ltr">
+            +213 556 42 49 74
+          </a>
+          <p class="text-xs text-zinc-500 mt-2" data-i18n="footer_wa_note">
+            استقبال الطلبات وتأكيد الأسعار حسب الشركة مباشرة عبر واتساب.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-extrabold text-white mb-4" data-i18n="footer_follow">تابعنا على مواقع التواصل</h4>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://web.facebook.com/boukhetta.elfarouk.imad.eddine?locale=ar_AR" target="_blank" rel="noopener"
+               class="px-4 py-2 rounded-xl bg-white/5 hover:bg-brand-red border border-white/10 text-xs font-bold text-white transition">
+              Facebook
+            </a>
+            <a href="https://www.instagram.com/imad_nutrition" target="_blank" rel="noopener"
+               class="px-4 py-2 rounded-xl bg-white/5 hover:bg-brand-red border border-white/10 text-xs font-bold text-white transition">
+              Instagram
+            </a>
+            <a href="https://www.tiktok.com/@boukhetta" target="_blank" rel="noopener"
+               class="px-4 py-2 rounded-xl bg-white/5 hover:bg-brand-red border border-white/10 text-xs font-bold text-white transition">
+              TikTok
+            </a>
+            <a href="https://www.snapchat.com/@midoclassy" target="_blank" rel="noopener"
+               class="px-4 py-2 rounded-xl bg-white/5 hover:bg-brand-red border border-white/10 text-xs font-bold text-white transition">
+              Snapchat
+            </a>
+          </div>
+        </div>
       </div>
 
-      <div class="mono-font" style="font-size: 0.76rem; color: var(--text-muted);">
-        ENGINEERED BY ADSLAB © 2026
+      <div class="pt-6 text-center text-xs text-zinc-500">
+        © 2026 Imad Nutrition — <span data-i18n="footer_rights">جميع الحقوق محفوظة</span>.
       </div>
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Button -->
-  <a href="#" id="floatingWaBtn" target="_blank" rel="noopener" class="floating-wa" aria-label="تواصل عبر واتساب">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+  <!-- نافذة تكبير بطاقة المنتج والطلب عبر واتساب -->
+  <div id="productModal"
+       onclick="if(event.target === this) closeProductModal()"
+       class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="animate-card-expand relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#121216] border border-brand-red/40 shadow-2xl shadow-brand-red/20">
+      <button onclick="closeProductModal()"
+              aria-label="Close"
+              class="absolute top-4 end-4 z-10 w-10 h-10 rounded-full bg-black/70 hover:bg-brand-red border border-white/15 text-white font-bold text-lg flex items-center justify-center transition">
+        ✕
+      </button>
+
+      <div class="grid md:grid-cols-2">
+        <!-- صورة المنتج المكبرة -->
+        <div class="relative bg-zinc-950 flex items-center justify-center min-h-[280px] md:min-h-full">
+          <img id="modalImg" src="" alt="" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#121216] via-transparent to-transparent md:hidden"></div>
+        </div>
+
+        <!-- تفاصيل المنتج + نموذج الطلب -->
+        <div class="p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <span id="modalCategory"
+                  class="inline-block px-3 py-1 rounded-full bg-brand-red/15 border border-brand-red/35 text-brand-red text-xs font-extrabold mb-3"></span>
+            <h3 id="modalTitle" class="text-2xl sm:text-3xl font-black text-white mb-3"></h3>
+            <p id="modalDesc" class="text-sm text-zinc-300 leading-relaxed mb-4"></p>
+
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 mb-5">
+              <div class="text-xs text-zinc-400 mb-1" data-i18n="modal_price_label">السعر</div>
+              <div class="text-sm font-extrabold text-brand-red" data-i18n="price_by_brand_full">
+                السعر يختلف حسب الشركة والحجم — تواصل عبر واتساب للسعر المحدث
+              </div>
+            </div>
+
+            <!-- نموذج الطلب السريع -->
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold text-zinc-400 mb-1.5" data-i18n="lbl_wilaya">اختر الولاية (58 ولاية)</label>
+                <select id="orderWilaya"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/15 text-white text-sm focus:outline-none focus:border-brand-red"></select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-zinc-400 mb-1.5" data-i18n="lbl_delivery">طريقة التوصيل</label>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <label class="cursor-pointer flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-zinc-900 border border-white/15 text-xs font-bold text-white has-[:checked]:border-brand-red has-[:checked]:bg-brand-red/15">
+                    <input type="radio" name="deliveryType" value="home" checked class="accent-brand-red" />
+                    <span data-i18n="del_home">للمنزل</span>
+                  </label>
+                  <label class="cursor-pointer flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-zinc-900 border border-white/15 text-xs font-bold text-white has-[:checked]:border-brand-red has-[:checked]:bg-brand-red/15">
+                    <input type="radio" name="deliveryType" value="desk" class="accent-brand-red" />
+                    <span data-i18n="del_desk">للمكتب (Stop Desk)</span>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-zinc-400 mb-1.5" data-i18n="lbl_note">الشركة / النكهة المفضلة (اختياري)</label>
+                <input id="orderNote" type="text"
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/15 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-brand-red"
+                       placeholder="مثلاً: Optimum Nutrition - شوكولاتة" />
+              </div>
+            </div>
+          </div>
+
+          <button onclick="sendWhatsAppOrder()"
+                  class="mt-6 w-full py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#20BD5A] text-black font-black text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2"
+                  data-i18n="btn_wa_order">
+            اطلب / اسأل عن السعر عبر واتساب
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- زر واتساب عائم -->
+  <a href="https://wa.me/213556424974" target="_blank" rel="noopener"
+     aria-label="WhatsApp"
+     class="fixed bottom-5 end-5 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20BD5A] text-black font-black shadow-2xl flex items-center justify-center text-2xl hover:scale-110 transition">
+    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .41-.07.64.49.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.67.79 1.96.93.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
     </svg>
   </a>
-<script>
-    const GYM_CONFIG = {
-      gymName: "APEX LAB GYM",
-      tagline: "هنا لا نتمرن عشوائياً.. هنا نُعيد هندسة الأداء البشري.",
-      primaryNeonColor: "#39FF14",
-      secondaryAccentColor: "#FF5F1F",
-      whatsappNumber: "213550000000",
-      currency: "دج",
-      locationText: "الجزائر العاصمة - باب الزوار",
-      googleMapsUrl: "https://maps.google.com/?q=Bab+Ezzouar+Algiers",
-      plans: [
-        {
-          name: "باقة الانطلاقة (STARTER LAB)",
-          price: "4,500",
-          duration: "شهرياً",
-          featured: false,
-          features: [
-            "دخول غير محدود لقاعة كمال الأجسام والكارديو",
-            "تقييم بدني أولي عند التسجيل",
-            "خزائن شخصية وغرف تبديل مجهزة",
-            "استخدام تطبيق متابعة الحضور"
-          ]
+
+  <script>
+    const WHATSAPP_NUMBER = "213556424974";
+    let currentLang = "ar";
+    let currentCategory = "all";
+    let activeProduct = null;
+
+    const WILAYAS = [
+      "01 - أدرار", "02 - الشلف", "03 - الأغواط", "04 - أم البواقي", "05 - باتنة", "06 - بجاية",
+      "07 - بسكرة", "08 - بشار", "09 - البليدة", "10 - البويرة", "11 - تمنراست", "12 - تبسة",
+      "13 - تلمسان", "14 - تيارت", "15 - تيزي وزو", "16 - الجزائر", "17 - الجلفة", "18 - جيجل",
+      "19 - سطيف", "20 - سعيدة", "21 - سكيكدة", "22 - سيدي بلعباس", "23 - عنابة", "24 - قالمة",
+      "25 - قسنطينة", "26 - المدية", "27 - مستغانم", "28 - المسيلة", "29 - معسكر", "30 - ورقلة",
+      "31 - وهران", "32 - البيض", "33 - إليزي", "34 - برج بوعريريج", "35 - بومرداس", "36 - الطارف",
+      "37 - تندوف", "38 - تيسمسيلت", "39 - الوادي", "40 - خنشلة", "41 - سوق أهراس", "42 - تيبازة",
+      "43 - ميلة", "44 - عين الدفلى", "45 - النعامة", "46 - عين تموشنت", "47 - غرداية", "48 - غليزان",
+      "49 - تيميمون", "50 - برج باجي مختار", "51 - أولاد جلال", "52 - بني عباس", "53 - عين صالح",
+      "54 - عين قزام", "55 - تقرت", "56 - جانت", "57 - المغير", "58 - المنيعة"
+    ];
+
+    const CATEGORIES = [
+      { id: "all", ar: "الكل", fr: "Tout" },
+      { id: "protein", ar: "بروتينات", fr: "Protéines" },
+      { id: "mass", ar: "ضخامة وزيادة وزن", fr: "Prise de Masse" },
+      { id: "energy", ar: "قوة وطاقة", fr: "Force & Énergie" },
+      { id: "health", ar: "صحة وفيتامينات", fr: "Santé & Vitamines" },
+      { id: "cut", ar: "تنشيف وحرق دهون", fr: "Sèche & Brûleurs" },
+      { id: "snacks", ar: "سناك وإكسسوارات", fr: "Snacks & Accessoires" }
+    ];
+
+    const PRODUCTS = [
+      {
+        id: 1,
+        cat: "protein",
+        featured: true,
+        img: "https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=900&q=80",
+        ar: {
+          name: "واي بروتين (Whey Protein)",
+          desc: "المنتج الأول لتغطية الاحتياج اليومي من البروتين. متوفر بنكهات الشوكولاتة والفانيليا بأحجام مختلفة حسب الشركة."
         },
-        {
-          name: "باقة الأداء المتكامل (PRO PERFORMANCE)",
-          price: "11,500",
-          duration: "3 أشهر",
-          featured: true,
-          features: [
-            "كل مميزات باقة الانطلاقة",
-            "برنامج تدريبي مخصص حسب هدفك (تضخيم / تنشيف)",
-            "دخول مجاني لحصص Conditioning Lab الجماعية",
-            "جلسة قياس تكوين الجسم (InBody) شهرياً"
-          ]
-        },
-        {
-          name: "باقة النخبة السنوية (ELITE LAB VIP)",
-          price: "38,000",
-          duration: "سنة كاملة",
-          featured: false,
-          features: [
-            "دخول شامل لجميع المختبرات + الساونا والاستشفاء",
-            "متابعة دورية مع مدرب مختص لتعديل البرنامج",
-            "خصم 15% على ركن التغذية والمكملات",
-            "إمكانية تجميد الاشتراك لمدة 30 يوماً"
-          ]
+        fr: {
+          name: "Whey Protein (Concentrate/Blend)",
+          desc: "Le produit n°1 pour couvrir vos besoins quotidiens en protéines. Disponible en plusieurs saveurs et formats selon la marque."
         }
-      ],
-      muscleData: {
-        chest: {
-          code: "ZONE // 01",
-          title: "عضلات الصدر (CHEST)",
-          machines: ["Incline Plate-Loaded Chest Press", "Iso-Lateral Flat Bench Press", "Pec Deck Fly Dual Machine", "Adjustable Cable Crossover"],
-          focus: "الصدر العلوي والداخلي",
-          sets: "4 مجموعات × 8-12 تكرار"
+      },
+      {
+        id: 2,
+        cat: "energy",
+        img: "https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?auto=format&fit=crop&w=900&q=80",
+        ar: {
+          name: "كرياتين مونوهيدرات (Creatine)",
+          desc: "الأكثر مبيعاً لزيادة القوة العضلية والأداء أثناء التمرين. صيغة بودرة بدون نكهة لسهولة الخلط."
         },
-        shoulders: {
-          code: "ZONE // 02",
-          title: "عضلات الأكتاف (SHOULDERS)",
-          machines: ["Standing Lateral Raise Machine", "Overhead Shoulder Press", "Reverse Fly Rear Delt Isolator", "Dumbbells Rack (2.5 - 50 kg)"],
-          focus: "الدالية الجانبية والخلفية",
-          sets: "4 مجموعات × 10-15 تكرار"
-        },
-        back: {
-          code: "ZONE // 03",
-          title: "عضلات الظهر (BACK & LATS)",
-          machines: ["Iso-Lateral High Row & Lat Pulldown", "Chest-Supported T-Bar Row", "Seated Low Cable Row", "Assisted Pull-Up Tower"],
-          focus: "توسيع الظهر وكثافة الوسط",
-          sets: "4 مجموعات × 8-12 تكرار"
-        },
-        arms: {
-          code: "ZONE // 04",
-          title: "عضلات الذراعين (ARMS)",
-          machines: ["Preacher Curl Biomechanical Machine", "Seated Triceps Dip & Extension", "Dual Adjustable Pulley Tower", "EZ Curl & Olympic Bars"],
-          focus: "البايسبس والترايسبس والساعد",
-          sets: "3 مجموعات × 10-14 تكرار"
-        },
-        abs: {
-          code: "ZONE // 05",
-          title: "عضلات البطن والوسط (CORE & ABS)",
-          machines: ["Abdominal Crunch Weighted Machine", "Captain's Chair Leg Raise", "Decline Adjustable Ab Bench", "Rotational Torso Oblique"],
-          focus: "ثبات الجذع والعضلات الجانبية",
-          sets: "4 مجموعات × 15-20 تكرار"
-        },
-        legs: {
-          code: "ZONE // 06",
-          title: "عضلات الأرجل (LEGS)",
-          machines: ["45-Degree Linear Hack Squat", "Iso-Lateral Angled Leg Press", "Prone Leg Curl & Extension", "Standing & Seated Calf Raise"],
-          focus: "الأماميات، الخلفيات، والبطات",
-          sets: "4 مجموعات × 8-12 تكرار"
+        fr: {
+          name: "Créatine Monohydrate",
+          desc: "Indispensable pour augmenter la force et la performance à l'entraînement. Poudre sans arôme facile à mélanger."
         }
+      },
+      {
+        id: 3,
+        cat: "mass",
+        img: "https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=900&q=80",
+        ar: {
+          name: "ماس جينر (Mass Gainer)",
+          desc: "مخصص للمبتدئين والنحيفين الباحثين عن زيادة الوزن بسرعة. يتوفر بخيارات عالية أو متوسطة السعرات."
+        },
+        fr: {
+          name: "Mass Gainer",
+          desc: "Idéal pour les débutants et les personnes cherchant à prendre du poids rapidement. Versions haute ou moyenne calories."
+        }
+      },
+      {
+        id: 4,
+        cat: "protein",
+        img: "https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?auto=format&fit=crop&w=900&q=80",
+        ar: {
+          name: "واي أيزوليت (Whey Isolate)",
+          desc: "بروتين نقي سريع الامتصاص شبه خالي من السكر واللاكتوز، مثالي لمرحلة التنشيف أو من لديهم حساسية اللاكتوز."
+        },
+        fr: {
+          name: "Whey Isolate",
+          desc: "Protéine pure à absorption rapide, très pauvre en sucre et lactose. Parfaite en période de sèche."
+        }
+      },
+      {
+        id: 5,
+        cat: "energy",
+        img: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80",
+        ar: {
+          name: "بري وورك آوت (Pre-Workout)",
+          desc: "لزيادة الطاقة، التركيز الذهني، وضخ الدم قبل التمرين مباشرة لتحقيق أقصى استفادة من الحصة."
+        },
+        fr: {
+          name: "Pre-Workout",
+          desc: "Booste votre énergie, votre concentration et la congestion musculaire avant chaque séance d'entraînement."
+        }
+      },
+      {
+        id: 6,
+        cat: "energy",
+        img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=900&q=80",
+        ar: {
+          name: "أحماض أمينية (EAA / BCAA)",
+          desc: "مكمل مساعد أثناء التمرين لدعم الاستشفاء وتقليل الهدم العضلي. يُنصح به بجانب البروتين والكرياتين."
+        },
+        fr: {
+          name: "Acides Aminés (EAA / BCAA)",
+          desc: "Complément intra-entraînement pour soutenir la récupération et limiter le catabolisme musculaire."
+        }
+      },
+      {
+        id: 7,
+        cat: "health",
+        img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=900&q=80",
+        ar: {
+          name: "أوميغا 3 (Omega-3)",
+          desc: "أساسي لصحة القلب والمفاصل وتقليل الالتهابات لدى الرياضيين وغير الرياضيين على حد سواء."
+        },
+        fr: {
+          name: "Oméga-3",
+          desc: "Essentiel pour la santé du cœur, des articulations et la réduction des inflammations."
+        }
+      },
+      {
+        id: 8,
+        cat: "health",
+        img: "https://images.unsplash.com/photo-1550572017-edd951aa8f72?auto=format&fit=crop&w=900&q=80",
+        ar: {
+          name: "مالتي فيتامين للرياضيين (Multivitamin)",
+          desc: "تركيبة متكاملة من الفيتامينات والمعادن لدعم المناعة والطاقة اليومية وتعويض نقص التغذية."
+        },
+        fr: {
+          name: "Multivitamines Sport",
+          desc: "Formule complète en vitamines et minéraux pour soutenir l'immunité et l'énergie au quotidien."
+        }
+      },
+      {
+        id: 9,
+        cat: "cut",
+        img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=900&q=80",
+        ar: {
+          name: "إل-كارنيتين / حارق دهون",
+          desc: "يدعم مرحلة التنشيف وخسارة الوزن؛ متوفر بخيار بدون منبهات (L-Carnitine) أو مع كافيين."
+        },
+        fr: {
+          name: "L-Carnitine / Brûleur de Graisse",
+          desc: "Accompagne la sèche et la perte de poids. Disponible sans stimulants (L-Carnitine) ou thermogénique."
+        }
+      },
+      {
+        id: 10,
+        cat: "snacks",
+        img: "https://images.unsplash.com/photo-1622484212850-eb596d769edc?auto=format&fit=crop&w=900&q=80",
+        ar: {
+          name: "بروتين بار وشيكر (Snacks & Shakers)",
+          desc: "سناك غني بالبروتين وشيكر عملي للخلط السريع، إضافات أساسية تسهل يومك الرياضي."
+        },
+        fr: {
+          name: "Barres Protéinées & Shakers",
+          desc: "Snacks riches en protéines et shakers pratiques pour vos mélanges au quotidien."
+        }
+      }
+    ];
+
+    const UI_TEXT = {
+      ar: {
+        tagline: "SPORT • SANTÉ • PERFORMANCE",
+        nav_featured: "المنتج الرئيسي",
+        nav_products: "المنتجات",
+        nav_features: "المميزات",
+        nav_contact: "تواصل معنا",
+        nav_whatsapp: "اطلب عبر واتساب",
+        hero_badge: "توصيل لـ 58 ولاية • للمنزل والمكتب",
+        hero_title: 'وقودك الحقيقي لبناء العضلات <span class="text-brand-red">والأداء العالي</span>',
+        hero_desc: "نوفر لك أهم المكملات الغذائية الأساسية لرياضة كمال الأجسام من شركات عالمية أصلية، مع خدمة استشارة وتأكيد السعر مباشرة عبر واتساب.",
+        hero_cta_browse: "تصفح المنتجات",
+        hero_cta_wa: "استشارة مجانية عبر واتساب",
+        featured_badge: "★ المنتج الرئيسي • الأكثر طلباً",
+        price_by_brand: "السعر حسب الشركة",
+        price_by_brand_full: "السعر يختلف حسب الشركة والحجم — تواصل عبر واتساب للسعر المحدث",
+        feat_title: "واي بروتين (Whey Protein)",
+        feat_desc: "الأساس اليومي لتغطية احتياجك من البروتين، متوفر بنكهات الشوكولاتة والفانيليا بأحجام متعددة حسب الشركة.",
+        click_to_expand: "اضغط لتكبير البطاقة والطلب",
+        btn_details: "عرض التفاصيل",
+        trust_1_t: "منتجات أصلية",
+        trust_1_d: "من شركات عالمية موثوقة",
+        trust_2_t: "توصيل لكل الولايات",
+        trust_2_d: "للمنزل أو المكتب (Stop Desk)",
+        trust_3_t: "أسعار حسب الشركة",
+        trust_3_d: "تأكيد سريع عبر واتساب",
+        trust_4_t: "استشارة رياضية",
+        trust_4_d: "اختر المكمل المناسب لهدفك",
+        catalog_eyebrow: "المنتجات الأساسية",
+        catalog_title: "اكتشف مكملاتنا الغذائية",
+        catalog_sub: "اضغط على أي منتج لتكبير البطاقة ومعرفة التفاصيل وطلب السعر حسب الشركة عبر واتساب.",
+        footer_about: "وجهتك للمكملات الغذائية الأصلية في الجزائر. خدمة توصيل متوفرة إلى 58 ولاية للمنزل أو المكتب.",
+        footer_order: "للطلب والاستفسار",
+        footer_wa_note: "استقبال الطلبات وتأكيد الأسعار حسب الشركة مباشرة عبر واتساب.",
+        footer_follow: "تابعنا على مواقع التواصل",
+        footer_rights: "جميع الحقوق محفوظة",
+        modal_price_label: "السعر",
+        lbl_wilaya: "اختر الولاية (58 ولاية)",
+        lbl_delivery: "طريقة التوصيل",
+        del_home: "للمنزل",
+        del_desk: "للمكتب (Stop Desk)",
+        lbl_note: "الشركة / النكهة المفضلة (اختياري)",
+        btn_wa_order: "اطلب / اسأل عن السعر عبر واتساب"
+      },
+      fr: {
+        tagline: "SPORT • SANTÉ • PERFORMANCE",
+        nav_featured: "Produit Phare",
+        nav_products: "Produits",
+        nav_features: "Avantages",
+        nav_contact: "Contact",
+        nav_whatsapp: "Commander via WhatsApp",
+        hero_badge: "Livraison 58 Wilayas • Domicile & Stop Desk",
+        hero_title: 'Votre carburant pour la <span class="text-brand-red">force et la performance</span>',
+        hero_desc: "Les compléments alimentaires essentiels pour la musculation de marques originales, avec confirmation du prix selon la marque sur WhatsApp.",
+        hero_cta_browse: "Voir les produits",
+        hero_cta_wa: "Conseil gratuit WhatsApp",
+        featured_badge: "★ Produit Phare • Best-Seller",
+        price_by_brand: "Prix selon la marque",
+        price_by_brand_full: "Le prix varie selon la marque et le format — contactez-nous sur WhatsApp",
+        feat_title: "Whey Protein",
+        feat_desc: "La base quotidienne pour vos apports en protéines. Disponible en chocolat, vanille et plusieurs formats selon la marque.",
+        click_to_expand: "Cliquez pour agrandir et commander",
+        btn_details: "Voir détails",
+        trust_1_t: "Produits Originaux",
+        trust_1_d: "Marques mondiales certifiées",
+        trust_2_t: "Livraison 58 Wilayas",
+        trust_2_d: "À domicile ou Stop Desk",
+        trust_3_t: "Prix selon la marque",
+        trust_3_d: "Réponse rapide sur WhatsApp",
+        trust_4_t: "Conseil Sportif",
+        trust_4_d: "Adapté à votre objectif",
+        catalog_eyebrow: "Les Essentiels",
+        catalog_title: "Nos Compléments Alimentaires",
+        catalog_sub: "Cliquez sur un produit pour agrandir la carte et demander le prix selon la marque via WhatsApp.",
+        footer_about: "Votre destination pour les compléments alimentaires originaux en Algérie. Livraison 58 wilayas.",
+        footer_order: "Commandes & Renseignements",
+        footer_wa_note: "Commandes et confirmation des prix directement via WhatsApp.",
+        footer_follow: "Suivez-nous",
+        footer_rights: "Tous droits réservés",
+        modal_price_label: "Tarif",
+        lbl_wilaya: "Choisissez la Wilaya (58)",
+        lbl_delivery: "Mode de livraison",
+        del_home: "À domicile",
+        del_desk: "Stop Desk (Bureau)",
+        lbl_note: "Marque / Saveur souhaitée (optionnel)",
+        btn_wa_order: "Commander / Demander le prix via WhatsApp"
       }
     };
 
-    let selectedDays = "4 أيام / أسبوع";
-
-    // مولد رمز QR داخلي 100% يعمل بدون الحاجة لأي مكتبة خارجية أو إنترنت
-    function drawOfflineQR(container, seedText) {
-      const size = 21;
-      let hash = 0;
-      for (let i = 0; i < seedText.length; i++) {
-        hash = ((hash << 5) - hash) + seedText.charCodeAt(i);
-        hash |= 0;
-      }
-
-      const isFinder = (r, c) =>
-        (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
-
-      const isFinderDark = (r, c) => {
-        const lr = r >= size - 7 ? r - (size - 7) : r;
-        const lc = c >= size - 7 ? c - (size - 7) : c;
-        return lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4);
-      };
-
-      let cells = "";
-      for (let r = 0; r < size; r++) {
-        for (let c = 0; c < size; c++) {
-          let dark = false;
-          if (isFinder(r, c)) {
-            dark = isFinderDark(r, c);
-          } else {
-            const val = Math.abs(Math.sin(hash + r * 31 + c * 17));
-            dark = val > 0.48;
-          }
-          if (dark) {
-            cells += `<rect x="${c}" y="${r}" width="1" height="1" fill="#0A0C0E"/>`;
-          }
-        }
-      }
-
-      container.innerHTML = `<svg viewBox="0 0 ${size} ${size}" width="108" height="108" shape-rendering="crispEdges">${cells}</svg>`;
+    function populateWilayas() {
+      const sel = document.getElementById("orderWilaya");
+      sel.innerHTML = WILAYAS.map(w => `<option value="${w}">${w}</option>`).join("");
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
-      document.documentElement.style.setProperty("--neon-primary", GYM_CONFIG.primaryNeonColor);
-      document.documentElement.style.setProperty("--neon-secondary", GYM_CONFIG.secondaryAccentColor);
-
-      document.getElementById("navGymName").textContent = GYM_CONFIG.gymName;
-      document.getElementById("passGymName").textContent = GYM_CONFIG.gymName;
-      document.getElementById("footerGymName").textContent = GYM_CONFIG.gymName;
-
-      const parts = GYM_CONFIG.tagline.split("..");
-      if (parts.length > 1) {
-        document.getElementById("heroTagline").innerHTML = `${parts[0]}.. <span>${parts[1]}</span>`;
-      }
-
-      const mapLink = document.getElementById("footerMapLink");
-      mapLink.textContent = GYM_CONFIG.locationText;
-      mapLink.href = GYM_CONFIG.googleMapsUrl;
-
-      const defaultWaMsg = encodeURIComponent(`السلام عليكم ${GYM_CONFIG.gymName}، أريد الاستفسار عن الاشتراك في القاعة.`);
-      document.getElementById("floatingWaBtn").href = `https://wa.me/${GYM_CONFIG.whatsappNumber}?text=${defaultWaMsg}`;
-
-      initMuscleLab();
-      renderPricingPlans();
-      initQrPassGenerator();
-      if (window.location.hash === "#admin") openAdminPanel();
-    });
-
-    function initMuscleLab() {
-      const pillsContainer = document.getElementById("musclePills");
-      const shortLabels = { chest: "الصدر", shoulders: "الأكتاف", back: "الظهر", arms: "الذراعين", abs: "البطن", legs: "الأرجل" };
-
-      Object.keys(GYM_CONFIG.muscleData).forEach((key) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `m-pill ${key === "chest" ? "active" : ""}`;
-        btn.dataset.muscle = key;
-        btn.textContent = shortLabels[key];
-        btn.addEventListener("click", () => selectMuscle(key));
-        pillsContainer.appendChild(btn);
-      });
-
-      document.querySelectorAll(".muscle-group").forEach((group) => {
-        group.addEventListener("click", () => selectMuscle(group.dataset.muscle));
-      });
-
-      selectMuscle("chest");
+    function renderCategories() {
+      const wrap = document.getElementById("categoryFilters");
+      wrap.innerHTML = CATEGORIES.map(c => {
+        const active = c.id === currentCategory;
+        return `
+          <button onclick="setCategory('${c.id}')"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition ${
+              active
+                ? 'bg-brand-red border-brand-red text-white shadow-lg shadow-brand-red/30'
+                : 'bg-white/5 border-white/10 text-zinc-300 hover:bg-white/10 hover:text-white'
+            }">
+            ${c[currentLang]}
+          </button>`;
+      }).join("");
     }
 
-    function selectMuscle(key) {
-      const data = GYM_CONFIG.muscleData[key];
-      if (!data) return;
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const list = currentCategory === "all"
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.cat === currentCategory);
 
-      document.querySelectorAll(".muscle-group").forEach((el) => el.classList.toggle("active", el.dataset.muscle === key));
-      document.querySelectorAll(".m-pill").forEach((el) => el.classList.toggle("active", el.dataset.muscle === key));
-
-      document.getElementById("inspCode").textContent = data.code;
-      document.getElementById("inspTitle").textContent = data.title;
-      document.getElementById("inspFocus").textContent = data.focus;
-      document.getElementById("inspSets").textContent = data.sets;
-      document.getElementById("inspMachines").innerHTML = data.machines
-        .map((m, idx) => `<li><span>${m}</span><span class="mono-font" style="font-size:0.68rem;color:var(--neon-primary);">M-0${idx + 1}</span></li>`)
-        .join("");
-    }
-
-    function initQrPassGenerator() {
-      const nameInput = document.getElementById("visitorName");
-      const goalSelect = document.getElementById("visitorGoal");
-
-      // تحديث فوري بمجرد الكتابة أو تغيير الهدف
-      nameInput.addEventListener("input", () => updatePassCard(false));
-      goalSelect.addEventListener("change", () => updatePassCard(false));
-
-      document.querySelectorAll(".day-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".day-btn").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          selectedDays = btn.dataset.days;
-          updatePassCard(false);
-        });
-      });
-
-      document.getElementById("passForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        updatePassCard(true);
-      });
-
-      updatePassCard(true);
-    }
-
-    function updatePassCard(regenerateId) {
-      const visitorName = document.getElementById("visitorName").value.trim() || "زائر جديد (GUEST)";
-      const goal = document.getElementById("visitorGoal").value;
-
-      if (regenerateId) {
-        document.getElementById("passId").textContent = `#LAB-${Math.floor(1000 + Math.random() * 9000)}`;
-      }
-      const passId = document.getElementById("passId").textContent;
-
-      document.getElementById("passHolder").textContent = visitorName;
-      document.getElementById("passGoal").textContent = goal;
-      document.getElementById("passDays").textContent = selectedDays;
-
-      const qrContainer = document.getElementById("qrcode");
-      drawOfflineQR(qrContainer, `${passId}-${visitorName}-${goal}-${selectedDays}`);
-
-      const waText = [
-        `مرحباً *${GYM_CONFIG.gymName}* 🏋️‍♂️`,
-        `أرغب في تأكيد حصتي التجريبية المجانية عبر بطاقة الدخول الرقمية:`,
-        `• *رقم البطاقة:* ${passId}`,
-        `• *الاسم:* ${visitorName}`,
-        `• *الهدف:* ${goal}`,
-        `• *التدريب الأسبوعي:* ${selectedDays}`
-      ].join("\n");
-
-      document.getElementById("whatsappConfirmBtn").href =
-        `https://wa.me/${GYM_CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`;
-    }
-
-    function renderPricingPlans() {
-      document.getElementById("pricingGrid").innerHTML = GYM_CONFIG.plans
-        .map((plan) => {
-          const waMsg = encodeURIComponent(`السلام عليكم ${GYM_CONFIG.gymName}، أرغب في الاشتراك في: *${plan.name}* (${plan.price} ${GYM_CONFIG.currency} / ${plan.duration}).`);
-          return `
-            <div class="glass-panel plan-card ${plan.featured ? "featured" : ""}">
-              <div>
-                ${plan.featured ? `<span class="mono-font" style="font-size:0.68rem;color:var(--neon-primary);">★ MOST POPULAR</span>` : ""}
-                <h3 style="font-size:1.2rem;margin-top:0.2rem;">${plan.name}</h3>
-                <div class="plan-price hud-font">${plan.price} <span style="font-size:0.95rem;font-family:'Cairo',sans-serif;">${GYM_CONFIG.currency}</span></div>
-                <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:1.1rem;">المدة: ${plan.duration}</div>
-                <ul class="plan-features">${plan.features.map((f) => `<li>${f}</li>`).join("")}</ul>
-              </div>
-              <a href="https://wa.me/${GYM_CONFIG.whatsappNumber}?text=${waMsg}" target="_blank" rel="noopener" class="${plan.featured ? "btn-neon" : "btn-outline"}" style="width:100%;">
-                اشترك الآن عبر واتساب
-              </a>
+      grid.innerHTML = list.map(p => {
+        const catObj = CATEGORIES.find(c => c.id === p.cat);
+        return `
+          <article onclick="openProductModal(${p.id})"
+                   class="product-card cursor-pointer rounded-3xl overflow-hidden flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden bg-zinc-950">
+              <img src="${p.img}" alt="${p[currentLang].name}"
+                   class="w-full h-full object-cover transition duration-500 hover:scale-110" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#121216] via-transparent to-transparent"></div>
+              <span class="absolute top-3 start-3 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[11px] font-extrabold text-white">
+                ${catObj[currentLang]}
+              </span>
+              ${p.featured ? `<span class="absolute top-3 end-3 px-2.5 py-1 rounded-full bg-brand-red text-[10px] font-black text-white">★</span>` : ""}
             </div>
-          `;
-        })
-        .join("");
+
+            <div class="p-5 sm:p-6 flex flex-col flex-1 justify-between">
+              <div>
+                <h3 class="text-lg sm:text-xl font-black text-white mb-2">${p[currentLang].name}</h3>
+                <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed line-clamp-2 mb-5">${p[currentLang].desc}</p>
+              </div>
+
+              <div class="flex items-center justify-between pt-4 border-t border-white/10">
+                <span class="text-xs font-extrabold text-brand-red">${UI_TEXT[currentLang].price_by_brand}</span>
+                <span class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-brand-red text-white text-xs font-bold transition">
+                  ${UI_TEXT[currentLang].btn_details}
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
-    function openAdminPanel() {
-      const sec = document.getElementById("admin");
-      sec.classList.add("open");
-      sec.scrollIntoView({ behavior: "smooth" });
+    function setCategory(id) {
+      currentCategory = id;
+      renderCategories();
+      renderProducts();
     }
 
-    function closeAdminPanel() {
-      document.getElementById("admin").classList.remove("open");
-      history.replaceState(null, null, " ");
+    function openProductModal(id) {
+      activeProduct = PRODUCTS.find(p => p.id === id);
+      if (!activeProduct) return;
+      const catObj = CATEGORIES.find(c => c.id === activeProduct.cat);
+
+      document.getElementById("modalImg").src = activeProduct.img;
+      document.getElementById("modalCategory").textContent = catObj[currentLang];
+      document.getElementById("modalTitle").textContent = activeProduct[currentLang].name;
+      document.getElementById("modalDesc").textContent = activeProduct[currentLang].desc;
+
+      const modal = document.getElementById("productModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
     }
 
-    function addNewPlanFromAdmin(e) {
-      e.preventDefault();
-      const name = document.getElementById("admPlanName").value.trim();
-      const price = document.getElementById("admPlanPrice").value.trim();
-      const duration = document.getElementById("admPlanDur").value.trim();
-      const features = document.getElementById("admPlanFeat").value.split(",").map((s) => s.trim()).filter(Boolean);
-
-      GYM_CONFIG.plans.push({ name, price, duration, featured: false, features });
-      renderPricingPlans();
-      e.target.reset();
-      alert("تمت إضافة الباقة الجديدة بنجاح!");
-      document.getElementById("pricing").scrollIntoView({ behavior: "smooth" });
+    function closeProductModal() {
+      const modal = document.getElementById("productModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
     }
+
+    function sendWhatsAppOrder() {
+      if (!activeProduct) return;
+      const wilaya = document.getElementById("orderWilaya").value;
+      const deliveryVal = document.querySelector('input[name="deliveryType"]:checked').value;
+      const note = document.getElementById("orderNote").value.trim();
+
+      const deliveryText = currentLang === "ar"
+        ? (deliveryVal === "home" ? "للمنزل" : "للمكتب (Stop Desk)")
+        : (deliveryVal === "home" ? "À domicile" : "Stop Desk (Bureau)");
+
+      let msg = "";
+      if (currentLang === "ar") {
+        msg = `السلام عليكم Imad Nutrition،%0Aأريد الاستفسار عن السعر والطلب:%0A- المنتج: ${activeProduct.ar.name}%0A- الولاية: ${wilaya}%0A- التوصيل: ${deliveryText}`;
+        if (note) msg += `%0A- ملاحظة (الشركة/النكهة): ${note}`;
+      } else {
+        msg = `Bonjour Imad Nutrition,%0AJe souhaite connaître le prix et commander :%0A- Produit : ${activeProduct.fr.name}%0A- Wilaya : ${wilaya}%0A- Livraison : ${deliveryText}`;
+        if (note) msg += `%0A- Note (Marque/Saveur) : ${note}`;
+      }
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    }
+
+    function applyLanguage() {
+      const root = document.getElementById("htmlRoot");
+      root.lang = currentLang;
+      root.dir = currentLang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langToggle").textContent = currentLang === "ar" ? "FR" : "AR";
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (UI_TEXT[currentLang][key]) el.innerHTML = UI_TEXT[currentLang][key];
+      });
+
+      document.getElementById("orderNote").placeholder =
+        currentLang === "ar" ? "مثلاً: Optimum Nutrition - شوكولاتة" : "Ex: Optimum Nutrition - Chocolat";
+
+      renderCategories();
+      renderProducts();
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === "ar" ? "fr" : "ar";
+      applyLanguage();
+    }
+
+    populateWilayas();
+    applyLanguage();
   </script>
 </body>
 </html>
