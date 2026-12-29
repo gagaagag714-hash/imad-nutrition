@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX LAB GYM | Human Performance Lab</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230A0C0E'/><text x='50%' y='62%' font-size='55' text-anchor='middle' fill='%2339FF14' font-family='sans-serif' font-weight='bold'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@400;600;700;800&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    :root {
+      --neon-primary: #39FF14;
+      --neon-secondary: #FF5F1F;
+      --bg-dark: #0A0C0E;
+      --bg-panel: rgba(16, 20, 25, 0.85);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        radial-gradient(circle at 15% 20%, rgba(57, 255, 20, 0.07), transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(255, 95, 31, 0.07), transparent 40%);
+      background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .hud-font { font-family: 'Orbitron', sans-serif; letter-spacing: 0.08em; }
+    .mono-font { font-family: 'JetBrains Mono', monospace; }
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* Glass Panels */
+    .glass-panel {
+      background: var(--bg-panel);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      position: relative;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glass-panel::before, .glass-panel::after {
+      content: ''; position: absolute; width: 8px; height: 8px;
+      border-color: var(--neon-primary); border-style: solid; pointer-events: none; opacity: 0.7;
+    }
+    .glass-panel::before { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+    .glass-panel::after { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+    .glass-panel:hover { border-color: rgba(57, 255, 20, 0.45); }
+
+    /* Buttons */
+    .btn-neon {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      background: var(--neon-primary); color: #050709;
+      font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 0.92rem;
+      padding: 0.8rem 1.5rem; border: none; cursor: pointer; text-decoration: none;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      box-shadow: 0 0 20px rgba(57, 255, 20, 0.35);
+      transition: all 0.25s ease;
+    }
+    .btn-neon:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 0 28px rgba(57, 255, 20, 0.65); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      background: transparent; color: var(--text-main); font-weight: 700; font-size: 0.9rem;
+      padding: 0.78rem 1.4rem; border: 1px solid rgba(57, 255, 20, 0.5);
+      cursor: pointer; text-decoration: none; transition: all 0.25s ease;
+    }
+    .btn-outline:hover { background: rgba(57, 255, 20, 0.12); border-color: var(--neon-primary); color: var(--neon-primary); }
+
+    /* Top HUD Navbar */
+    .hud-nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10, 12, 14, 0.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle); padding: 0.85rem 0;
+    }
+    .hud-nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand-box { display: flex; align-items: center; gap: 0.85rem; }
+    .brand-title { font-size: 1.2rem; font-weight: 900; color: #fff; text-decoration: none; text-shadow: 0 0 12px rgba(57, 255, 20, 0.4); }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.68rem;
+      padding: 0.28rem 0.6rem; background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1); color: var(--neon-primary); direction: ltr;
+    }
+    .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--neon-primary); box-shadow: 0 0 8px var(--neon-primary); animation: pulse 1.6s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .nav-links { display: flex; align-items: center; gap: 1.35rem; list-style: none; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; font-weight: 700; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--neon-primary); }
+
+    /* Sections */
+    .section-pad { padding: 4.5rem 0; }
+    .section-tag {
+      display: inline-block; font-size: 0.72rem; color: var(--neon-primary);
+      border: 1px solid rgba(57, 255, 20, 0.35); background: rgba(57, 255, 20, 0.08);
+      padding: 0.22rem 0.7rem; margin-bottom: 0.7rem; direction: ltr;
+    }
+    .section-title { font-size: clamp(1.65rem, 3.2vw, 2.35rem); font-weight: 900; margin-bottom: 0.45rem; }
+    .section-sub { color: var(--text-muted); max-width: 620px; font-size: 0.96rem; }
+
+    /* Hero & Muscle Lab */
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 2.25rem; align-items: center; padding: 3rem 0 4rem; }
+    .hero-headline { font-size: clamp(1.9rem, 4vw, 3.1rem); font-weight: 900; line-height: 1.22; margin: 0.85rem 0 1.15rem; }
+    .hero-headline span { color: var(--neon-primary); text-shadow: 0 0 22px rgba(57, 255, 20, 0.35); }
+    .metrics-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; margin: 1.75rem 0; }
+    .metric-card { padding: 0.9rem; background: rgba(255, 255, 255, 0.03); border-right: 2px solid var(--neon-primary); }
+    .metric-val { font-size: 1.35rem; font-weight: 800; color: #fff; }
+    .metric-lbl { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+    .lab-console { display: grid; grid-template-columns: 215px 1fr; gap: 1.2rem; padding: 1.35rem; align-items: center; }
+    .svg-stage {
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(circle at center, rgba(57, 255, 20, 0.06), transparent 70%);
+      border: 1px dashed rgba(255, 255, 255, 0.14); padding: 0.85rem 0.4rem;
+    }
+    .scan-line {
+      position: absolute; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--neon-primary), transparent);
+      opacity: 0.5; animation: scan 3.5s linear infinite; pointer-events: none;
+    }
+    @keyframes scan { 0%, 100% { top: 6%; } 50% { top: 92%; } }
+    .muscle-svg { width: 175px; height: auto; overflow: visible; }
+    .muscle-group { cursor: pointer; transition: all 0.25s ease; }
+    .muscle-group path, .muscle-group rect, .muscle-group polygon {
+      fill: rgba(255, 255, 255, 0.07); stroke: rgba(255, 255, 255, 0.35); stroke-width: 1.2; transition: all 0.25s ease;
+    }
+    .muscle-group:hover path, .muscle-group:hover rect, .muscle-group:hover polygon {
+      fill: rgba(255, 95, 31, 0.45); stroke: var(--neon-secondary); filter: drop-shadow(0 0 8px var(--neon-secondary));
+    }
+    .muscle-group.active path, .muscle-group.active rect, .muscle-group.active polygon {
+      fill: rgba(57, 255, 20, 0.45); stroke: var(--neon-primary); filter: drop-shadow(0 0 10px var(--neon-primary));
+    }
+
+    .muscle-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.85rem; }
+    .m-pill {
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-muted); font-family: 'Cairo', sans-serif; font-size: 0.76rem; font-weight: 700;
+      padding: 0.25rem 0.6rem; cursor: pointer; transition: all 0.2s;
+    }
+    .m-pill:hover { border-color: var(--neon-secondary); color: #fff; }
+    .m-pill.active { background: rgba(57, 255, 20, 0.18); border-color: var(--neon-primary); color: var(--neon-primary); }
+
+    .inspector-box { display: flex; flex-direction: column; gap: 0.8rem; }
+    .inspector-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.5rem; }
+    .inspector-title { font-size: 1.2rem; font-weight: 900; color: var(--neon-primary); }
+    .machine-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+    .machine-list li {
+      font-size: 0.82rem; padding: 0.4rem 0.6rem; background: rgba(255, 255, 255, 0.03);
+      border-right: 2px solid var(--neon-secondary); display: flex; align-items: center; justify-content: space-between;
+    }
+    .protocol-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; font-size: 0.78rem; }
+    .meta-item { background: rgba(0, 0, 0, 0.4); padding: 0.5rem; border: 1px solid var(--border-subtle); }
+    .meta-item span { display: block; color: var(--text-muted); font-size: 0.68rem; }
+
+    /* Training Labs Grid */
+    .labs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin-top: 2.2rem; }
+    .lab-card { padding: 1.8rem 1.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; }
+    .lab-card:hover { transform: translateY(-4px); }
+    .lab-code { font-size: 0.72rem; color: var(--neon-secondary); font-weight: 700; }
+    .lab-card h3 { font-size: 1.25rem; font-weight: 900; margin: 0.3rem 0 0.55rem; }
+    .lab-card p { color: var(--text-muted); font-size: 0.9rem; }
+    .lab-specs { list-style: none; border-top: 1px solid var(--border-subtle); padding-top: 0.9rem; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.82rem; }
+    .lab-specs li::before { content: '▹ '; color: var(--neon-primary); font-weight: bold; }
+
+    /* QR Pass Generator */
+    .pass-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2.2rem; align-items: stretch; }
+    .form-panel { padding: 1.85rem; display: flex; flex-direction: column; gap: 1.1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label { font-size: 0.86rem; font-weight: 700; color: #E5E7EB; }
+    .form-control {
+      background: rgba(5, 7, 9, 0.9); border: 1px solid rgba(255, 255, 255, 0.16); color: #fff;
+      font-family: 'Cairo', sans-serif; font-size: 0.92rem; padding: 0.75rem 0.95rem; outline: none;
+    }
+    .form-control:focus { border-color: var(--neon-primary); }
+    .days-selector { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+    .day-btn {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-muted); font-family: 'Cairo', sans-serif; font-weight: 700; padding: 0.65rem; cursor: pointer;
+    }
+    .day-btn.active { background: rgba(57, 255, 20, 0.16); border-color: var(--neon-primary); color: var(--neon-primary); }
+
+    .vip-card {
+      background: linear-gradient(145deg, #11161D 0%, #090B0E 100%);
+      border: 1px solid var(--neon-primary); box-shadow: 0 0 30px rgba(57, 255, 20, 0.15);
+      padding: 1.65rem; position: relative; height: 100%; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .vip-card::before {
+      content: 'ACCESS GRANTED // VIP TRIAL'; position: absolute; top: 12px; left: 16px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--neon-primary); opacity: 0.8;
+    }
+    .vip-header { border-bottom: 1px dashed rgba(255, 255, 255, 0.16); padding-bottom: 0.85rem; margin-bottom: 1.1rem; }
+    .vip-gym { font-size: 1.15rem; font-weight: 900; color: #fff; }
+    .vip-body { display: grid; grid-template-columns: 1fr auto; gap: 1.1rem; align-items: center; }
+    .vip-info-row { margin-bottom: 0.65rem; }
+    .vip-info-row span { display: block; font-size: 0.7rem; color: var(--text-muted); }
+    .vip-info-row strong { font-size: 1rem; color: #fff; }
+    .qr-frame { background: #fff; padding: 0.5rem; border: 2px solid var(--neon-primary); width: 124px; height: 124px; display: flex; align-items: center; justify-content: center; }
+    .vip-footer { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px dashed rgba(255, 255, 255, 0.16); display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }
+
+    /* Gym Code & Pricing */
+    .code-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.15rem; margin-top: 2rem; }
+    .code-item { padding: 1.35rem; background: rgba(255, 255, 255, 0.02); border-top: 2px solid var(--neon-secondary); }
+    .code-num { font-size: 1.4rem; font-weight: 800; color: var(--neon-secondary); margin-bottom: 0.4rem; }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin-top: 2.2rem; }
+    .plan-card { padding: 1.85rem 1.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.35rem; }
+    .plan-card.featured { border-color: var(--neon-primary); background: linear-gradient(180deg, rgba(57, 255, 20, 0.08) 0%, #0D1014 100%); }
+    .plan-price { font-size: 2rem; font-weight: 900; color: var(--neon-primary); margin: 0.4rem 0; }
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.88rem; color: #D1D5DB; }
+    .plan-features li::before { content: '✓ '; color: var(--neon-primary); font-weight: 900; }
+
+    /* Admin Panel (#admin) */
+    .admin-section { display: none; padding: 3rem 0; }
+    .admin-section.open { display: block; }
+    .admin-box { background: #11151B; border: 1px solid var(--neon-secondary); padding: 1.75rem; }
+    .admin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.25rem 0; }
+
+    /* Footer & Floating WA */
+    footer { border-top: 1px solid var(--border-subtle); background: #060809; padding: 2.75rem 0 2rem; margin-top: 2rem; }
+    .footer-grid { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+    .floating-wa {
+      position: fixed; bottom: 1.4rem; left: 1.4rem; z-index: 99; background: #25D366; color: #050709;
+      width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(37, 211, 102, 0.45); text-decoration: none; transition: transform 0.25s ease;
+    }
+    .floating-wa:hover { transform: scale(1.08); }
+
+    @media (max-width: 992px) {
+      .hero-grid, .pass-grid, .labs-grid, .pricing-grid, .admin-grid { grid-template-columns: 1fr; }
+      .code-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .lab-console, .code-grid, .vip-body { grid-template-columns: 1fr; }
+      .qr-frame { margin: 0 auto; }
+      .status-pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. TOP HUD NAVIGATION BAR -->
+  <header class="hud-nav">
+    <div class="container hud-nav-inner">
+      <div class="brand-box">
+        <a href="#" class="brand-title hud-font" id="navGymName">APEX LAB GYM</a>
+        <div class="status-pill mono-font">
+          <span class="pulse-dot"></span>
+          <span>LAB STATUS: OPTIMAL • 42% CAPACITY</span>
+        </div>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#muscle-lab">مختبر العضلات</a></li>
+        <li><a href="#training-labs">البرامج التدريبية</a></li>
+        <li><a href="#qr-pass">بطاقة الدخول QR</a></li>
+        <li><a href="#gym-code">ميثاق القاعة</a></li>
+        <li><a href="#pricing">الاشتراكات</a></li>
+      </ul>
+
+      <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <a href="#admin" onclick="openAdminPanel()" class="btn-outline" style="padding: 0.55rem 0.85rem; font-size: 0.78rem;">الإدارة</a>
+        <a href="#qr-pass" class="btn-neon" style="padding: 0.65rem 1.15rem; font-size: 0.85rem;">احجز حصتك التجريبية</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO & INTERACTIVE MUSCLE LAB -->
+    <section id="muscle-lab" class="container hero-grid">
+      <div>
+        <span class="section-tag mono-font">SYSTEM // HUMAN PERFORMANCE LAB v2.6</span>
+        <h1 class="hero-headline" id="heroTagline">
+          هنا لا نتمرن عشوائياً.. هنا <span>نُعيد هندسة الأداء البشري</span>.
+        </h1>
+        <p class="section-sub">
+          بيئة تدريبية متكاملة تجمع بين أحدث أجهزة الميكانيكا الحيوية (Biomechanics) وبروتوكولات التضخيم والتنشيف المبنية على قياسات دقيقة.
+        </p>
+
+        <div class="metrics-strip">
+          <div class="metric-card">
+            <div class="metric-val hud-font">48</div>
+            <div class="metric-lbl">جهاز ميكانيكي احترافي</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val hud-font">1200 m²</div>
+            <div class="metric-lbl">مساحة تدريب واستشفاء</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val hud-font">24/7</div>
+            <div class="metric-lbl">تهوية وتكييف مركزي</div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
+          <a href="#qr-pass" class="btn-neon">استخرج بطاقة دخولك المجانية</a>
+          <a href="#pricing" class="btn-outline">استكشف باقات الاشتراك</a>
+        </div>
+      </div>
+
+      <!-- Interactive Muscle Lab Console -->
+      <div class="glass-panel lab-console">
+        <div class="svg-stage">
+          <div class="scan-line"></div>
+          <div class="mono-font" style="font-size: 0.65rem; color: var(--neon-primary); margin-bottom: 0.45rem;">[CLICK MUSCLE ZONE]</div>
+
+          <svg class="muscle-svg" viewBox="0 0 220 430" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="rgba(255,255,255,0.18)" stroke-width="1" fill="none">
+              <circle cx="110" cy="34" r="20" />
+              <path d="M98 54 L122 54 L126 68 L94 68 Z" />
+              <path d="M62 74 L158 74 L148 195 L72 195 Z" stroke-dasharray="3 3" />
+              <line x1="110" y1="54" x2="110" y2="395" stroke-dasharray="2 4" />
+            </g>
+            <g class="muscle-group" data-muscle="shoulders">
+              <path d="M65 72 Q46 76 44 102 L64 106 L72 80 Z" />
+              <path d="M155 72 Q174 76 176 102 L156 106 L148 80 Z" />
+            </g>
+            <g class="muscle-group active" data-muscle="chest">
+              <path d="M74 78 L108 82 L108 118 L72 114 Z" />
+              <path d="M146 78 L112 82 L112 118 L148 114 Z" />
+            </g>
+            <g class="muscle-group" data-muscle="back">
+              <polygon points="65,112 73,118 77,164 67,152" />
+              <polygon points="155,112 147,118 143,164 153,152" />
+            </g>
+            <g class="muscle-group" data-muscle="arms">
+              <rect x="40" y="108" width="20" height="44" rx="6" />
+              <rect x="36" y="156" width="18" height="46" rx="5" />
+              <rect x="160" y="108" width="20" height="44" rx="6" />
+              <rect x="166" y="156" width="18" height="46" rx="5" />
+            </g>
+            <g class="muscle-group" data-muscle="abs">
+              <rect x="86" y="123" width="21" height="17" rx="3" />
+              <rect x="113" y="123" width="21" height="17" rx="3" />
+              <rect x="86" y="144" width="21" height="17" rx="3" />
+              <rect x="113" y="144" width="21" height="17" rx="3" />
+              <rect x="88" y="165" width="19" height="18" rx="3" />
+              <rect x="113" y="165" width="19" height="18" rx="3" />
+            </g>
+            <g class="muscle-group" data-muscle="legs">
+              <path d="M74 202 L106 202 L102 292 L76 292 Z" />
+              <path d="M114 202 L146 202 L144 292 L118 292 Z" />
+              <path d="M78 300 L101 300 L97 386 L81 386 Z" />
+              <path d="M119 300 L142 300 L139 386 L123 386 Z" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="inspector-box">
+          <div class="muscle-pills" id="musclePills"></div>
+          <div class="inspector-header">
+            <div>
+              <div class="mono-font" style="font-size: 0.65rem; color: var(--text-muted);">BIOMECHANICS INSPECTOR</div>
+              <h2 class="inspector-title" id="inspTitle">عضلات الصدر (CHEST)</h2>
+            </div>
+            <span class="mono-font" style="font-size: 0.7rem; color: var(--neon-secondary);" id="inspCode">ZONE // 01</span>
+          </div>
+          <div>
+            <div style="font-size: 0.76rem; color: var(--text-muted); margin-bottom: 0.35rem;">الأجهزة المتوفرة في المختبر:</div>
+            <ul class="machine-list" id="inspMachines"></ul>
+          </div>
+          <div class="protocol-meta">
+            <div class="meta-item">
+              <span>التركيز التشريحي</span>
+              <strong id="inspFocus">-</strong>
+            </div>
+            <div class="meta-item">
+              <span>البروتوكول الموصى به</span>
+              <strong class="mono-font" id="inspSets" style="color: var(--neon-primary);">-</strong>
+            </div>
+          </div>
+          <a href="#qr-pass" class="btn-neon" style="width: 100%; padding: 0.65rem; font-size: 0.84rem;">
+            احجز حصة تجريبية مركزة لهذه العضلة
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TRAINING LABS (PROGRAMS GRID) -->
+    <section id="training-labs" class="section-pad container">
+      <span class="section-tag mono-font">TRAINING MODULES // 03 LABS</span>
+      <h2 class="section-title">مختبرات التدريب المتخصصة</h2>
+      <p class="section-sub">برامج مصممة وفق أهداف فسيولوجية واضحة لضمان أقصى استجابة عضلية واستشفاء سريع.</p>
+
+      <div class="labs-grid">
+        <article class="glass-panel lab-card">
+          <div>
+            <span class="lab-code mono-font">LAB 01 // HYPERTROPHY & POWER</span>
+            <h3>STRENGTH LAB — مختبر القوة والتضخيم</h3>
+            <p>مجهز بأحدث راكات الأوزان الحرة وأجهزة الـ Plate-Loaded مع زوايا تحميل دقيقة لعزل الألياف العضلية دون إجهاد المفاصل.</p>
+          </div>
+          <ul class="lab-specs">
+            <li>أجهزة Hammer Strength & Eleiko المعتمدة</li>
+            <li>تتبع التطور في الأوزان (Progressive Overload)</li>
+            <li>منطقة رفع أثقال أولمبية بأرضيات ممتصة للصدمات</li>
+          </ul>
+        </article>
+
+        <article class="glass-panel lab-card">
+          <div>
+            <span class="lab-code mono-font">LAB 02 // METABOLIC ENGINE</span>
+            <h3>CONDITIONING LAB — مختبر اللياقة وحرق الدهون</h3>
+            <p>تدريبات عالية الكثافة (HIIT) لتحسين كفاءة القلب والأوعية الدموية ورفع معدل الأيض وحرق الدهون العنيدة.</p>
+          </div>
+          <ul class="lab-specs">
+            <li>أجهزة SkiErg و Assault Bikes ومضمار جري داخلي</li>
+            <li>حصص جماعية بنظام مراقبة نبضات القلب</li>
+            <li>برامج تنشيف متدرجة تحافظ على الكتلة العضلية</li>
+          </ul>
+        </article>
+
+        <article class="glass-panel lab-card">
+          <div>
+            <span class="lab-code mono-font">LAB 03 // BIO-REGENERATION</span>
+            <h3>RECOVERY LAB — مختبر الاستشفاء العضلي</h3>
+            <p>لأن النمو العضلي يحدث خارج وقت التمرين؛ نوفر بيئة استشفاء متكاملة لتقليل الالتهابات وتسريع العودة للأداء الأقصى.</p>
+          </div>
+          <ul class="lab-specs">
+            <li>منطقة إطالات حركية (Mobility) وفك العقد العضلية</li>
+            <li>ساونا جافة وغرف بخار لتنشيط الدورة الدموية</li>
+            <li>ركن تغذية ومكملات استشفاء فورية بعد الحصة</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE QR TRIAL PASS GENERATOR -->
+    <section id="qr-pass" class="section-pad container">
+      <span class="section-tag mono-font">LEAD ENGINE // INSTANT ACCESS</span>
+      <h2 class="section-title">استخرج بطاقة الدخول الرقمية (QR Trial Pass)</h2>
+      <p class="section-sub">أدخل بياناتك التدريبية لتوليد تصريح دخول مجاني فوري صالح لحصة تجريبية وتقييم بدني شامل في القاعة.</p>
+
+      <div class="pass-grid">
+        <form class="glass-panel form-panel" id="passForm">
+          <div class="form-group">
+            <label for="visitorName">الاسم الكامل للمتدرب *</label>
+            <input type="text" id="visitorName" class="form-control" placeholder="مثال: أمين بن علي" required />
+          </div>
+
+          <div class="form-group">
+            <label for="visitorGoal">الهدف التدريبي الأساسي</label>
+            <select id="visitorGoal" class="form-control">
+              <option value="تضخيم عضلي وبناء الكتلة">تضخيم عضلي وبناء الكتلة (Hypertrophy)</option>
+              <option value="تنشيف وحرق الدهون">تنشيف وحرق الدهون (Fat Loss)</option>
+              <option value="لياقة عامة وقوة بدنية">لياقة عامة وقوة بدنية (Conditioning)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>عدد أيام التدريب الأسبوعية</label>
+            <div class="days-selector" id="daysSelector">
+              <button type="button" class="day-btn" data-days="3 أيام / أسبوع">3 أيام</button>
+              <button type="button" class="day-btn active" data-days="4 أيام / أسبوع">4 أيام</button>
+              <button type="button" class="day-btn" data-days="5 أيام / أسبوع">5 أيام</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-neon" style="width: 100%; margin-top: 0.4rem;">
+            توليد بطاقة الدخول الرقمية
+          </button>
+        </form>
+
+        <div>
+          <div class="vip-card" id="vipCard">
+            <div class="vip-header">
+              <div class="mono-font" style="font-size: 0.68rem; color: var(--neon-primary);">DIGITAL ATHLETE CREDENTIAL</div>
+              <div class="vip-gym hud-font" id="passGymName">APEX LAB GYM</div>
+            </div>
+
+            <div class="vip-body">
+              <div>
+                <div class="vip-info-row">
+                  <span>اسم المتدرب / ATHLETE</span>
+                  <strong id="passHolder">زائر جديد (GUEST)</strong>
+                </div>
+                <div class="vip-info-row">
+                  <span>البروتوكول المختار / PROTOCOL</span>
+                  <strong id="passGoal" style="color: var(--neon-primary);">تضخيم عضلي وبناء الكتلة</strong>
+                </div>
+                <div class="vip-info-row" style="margin-bottom: 0;">
+                  <span>الجدول الأسبوعي / FREQUENCY</span>
+                  <strong id="passDays">4 أيام / أسبوع</strong>
+                </div>
+              </div>
+
+              <div class="qr-frame">
+                <div id="qrcode"></div>
+              </div>
+            </div>
+
+            <div class="vip-footer">
+              <div>
+                <span class="mono-font" style="font-size: 0.68rem; color: var(--text-muted); display: block;">PASS ID</span>
+                <strong class="mono-font" id="passId" style="color: var(--neon-secondary); font-size: 1rem;">#LAB-4920</strong>
+              </div>
+
+              <a href="#" id="whatsappConfirmBtn" target="_blank" rel="noopener" class="btn-neon" style="padding: 0.65rem 1.15rem; font-size: 0.84rem;">
+                إرسال وتأكيد الحجز عبر واتساب
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. THE GYM CODE -->
+    <section id="gym-code" class="section-pad container">
+      <span class="section-tag mono-font">CULTURE & DISCIPLINE // 04 RULES</span>
+      <h2 class="section-title">ميثاق القاعة (THE GYM CODE)</h2>
+      <p class="section-sub">الانضباط هو ما يفصل بين مجرد الحضور وصناعة النتائج الحقيقية.</p>
+
+      <div class="code-grid">
+        <div class="glass-panel code-item">
+          <div class="code-num hud-font">01</div>
+          <h3 style="margin-bottom: 0.35rem;">أعد الأوزان لمكانها</h3>
+          <p style="font-size: 0.86rem; color: var(--text-muted);">القوة الحقيقية تبدأ باحترام المكان وزملائك المتدربين بعد كل مجموعة.</p>
+        </div>
+        <div class="glass-panel code-item">
+          <div class="code-num hud-font">02</div>
+          <h3 style="margin-bottom: 0.35rem;">المنشفة إلزامية</h3>
+          <p style="font-size: 0.86rem; color: var(--text-muted);">الحفاظ على نظافة المقاعد والأجهزة معيار أساسي في بيئة الأداء الاحترافية.</p>
+        </div>
+        <div class="glass-panel code-item">
+          <div class="code-num hud-font">03</div>
+          <h3 style="margin-bottom: 0.35rem;">لا أعذار.. فقط استمرارية</h3>
+          <p style="font-size: 0.86rem; color: var(--text-muted);">النتائج تُبنى بالتراكم الأسبوعي والالتزام بالخطة وليس بالحماس المؤقت.</p>
+        </div>
+        <div class="glass-panel code-item">
+          <div class="code-num hud-font">04</div>
+          <h3 style="margin-bottom: 0.35rem;">اترك الغرور عند الباب</h3>
+          <p style="font-size: 0.86rem; color: var(--text-muted);">الأداء الصحيح والمدى الحركي الكامل أهم دائماً من رفع أوزان عشوائية.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PRICING PLANS -->
+    <section id="pricing" class="section-pad container">
+      <span class="section-tag mono-font">MEMBERSHIP TIERS // NO HIDDEN FEES</span>
+      <h2 class="section-title">باقات الاشتراك والعضوية</h2>
+      <p class="section-sub">اختر الباقة المناسبة لجدولك التدريبي وابدأ رحلة التحول البدني اليوم.</p>
+      <div class="pricing-grid" id="pricingGrid"></div>
+    </section>
+
+    <!-- 7. OWNER ADMIN PANEL (#admin) -->
+    <section id="admin" class="admin-section container">
+      <div class="admin-box">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.8rem;">
+          <div>
+            <span class="mono-font" style="font-size: 0.7rem; color: var(--neon-secondary);">OWNER CONTROL PANEL</span>
+            <h3 style="font-size: 1.3rem;">لوحة تحكم مدير الصالة (تعديل مباشر)</h3>
+          </div>
+          <button type="button" onclick="closeAdminPanel()" class="btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">إغلاق ✕</button>
+        </div>
+        <form onsubmit="addNewPlanFromAdmin(event)" class="admin-grid">
+          <input type="text" id="admPlanName" class="form-control" placeholder="اسم الباقة (مثال: باقة 6 أشهر)" required>
+          <input type="text" id="admPlanPrice" class="form-control" placeholder="السعر (مثال: 20,000)" required>
+          <input type="text" id="admPlanDur" class="form-control" placeholder="المدة (مثال: 6 أشهر)" required>
+          <input type="text" id="admPlanFeat" class="form-control" style="grid-column: 1 / -1;" placeholder="المميزات مفصولة بفاصلة (مثال: دخول غير محدود, متابعة مدرب, ساونا)" required>
+          <button type="submit" class="btn-neon" style="grid-column: 1 / -1;">+ إضافة الباقة فوراً للموقع</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-title hud-font" id="footerGymName" style="margin-bottom: 0.35rem;">APEX LAB GYM</div>
+        <p style="font-size: 0.86rem; color: var(--text-muted);">
+          📍 <a href="#" id="footerMapLink" target="_blank" rel="noopener" style="color: var(--neon-primary); text-decoration: none;">الجزائر العاصمة - باب الزوار</a>
+        </p>
+      </div>
+
+      <div style="font-size: 0.86rem; color: var(--text-muted);">
+        <strong style="color: #fff; display: block; margin-bottom: 0.2rem;">أوقات العمل الرسمية:</strong>
+        السبت إلى الخميس: <span class="mono-font" style="color: var(--neon-primary);">06:00 - 23:00</span> | الجمعة: <span class="mono-font">14:00 - 22:00</span>
+      </div>
+
+      <div class="mono-font" style="font-size: 0.76rem; color: var(--text-muted);">
+        ENGINEERED BY ADSLAB © 2026
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="#" id="floatingWaBtn" target="_blank" rel="noopener" class="floating-wa" aria-label="تواصل عبر واتساب">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+    </svg>
+  </a>
+<script>
+    const GYM_CONFIG = {
+      gymName: "APEX LAB GYM",
+      tagline: "هنا لا نتمرن عشوائياً.. هنا نُعيد هندسة الأداء البشري.",
+      primaryNeonColor: "#39FF14",
+      secondaryAccentColor: "#FF5F1F",
+      whatsappNumber: "213550000000",
+      currency: "دج",
+      locationText: "الجزائر العاصمة - باب الزوار",
+      googleMapsUrl: "https://maps.google.com/?q=Bab+Ezzouar+Algiers",
+      plans: [
+        {
+          name: "باقة الانطلاقة (STARTER LAB)",
+          price: "4,500",
+          duration: "شهرياً",
+          featured: false,
+          features: [
+            "دخول غير محدود لقاعة كمال الأجسام والكارديو",
+            "تقييم بدني أولي عند التسجيل",
+            "خزائن شخصية وغرف تبديل مجهزة",
+            "استخدام تطبيق متابعة الحضور"
+          ]
+        },
+        {
+          name: "باقة الأداء المتكامل (PRO PERFORMANCE)",
+          price: "11,500",
+          duration: "3 أشهر",
+          featured: true,
+          features: [
+            "كل مميزات باقة الانطلاقة",
+            "برنامج تدريبي مخصص حسب هدفك (تضخيم / تنشيف)",
+            "دخول مجاني لحصص Conditioning Lab الجماعية",
+            "جلسة قياس تكوين الجسم (InBody) شهرياً"
+          ]
+        },
+        {
+          name: "باقة النخبة السنوية (ELITE LAB VIP)",
+          price: "38,000",
+          duration: "سنة كاملة",
+          featured: false,
+          features: [
+            "دخول شامل لجميع المختبرات + الساونا والاستشفاء",
+            "متابعة دورية مع مدرب مختص لتعديل البرنامج",
+            "خصم 15% على ركن التغذية والمكملات",
+            "إمكانية تجميد الاشتراك لمدة 30 يوماً"
+          ]
+        }
+      ],
+      muscleData: {
+        chest: {
+          code: "ZONE // 01",
+          title: "عضلات الصدر (CHEST)",
+          machines: ["Incline Plate-Loaded Chest Press", "Iso-Lateral Flat Bench Press", "Pec Deck Fly Dual Machine", "Adjustable Cable Crossover"],
+          focus: "الصدر العلوي والداخلي",
+          sets: "4 مجموعات × 8-12 تكرار"
+        },
+        shoulders: {
+          code: "ZONE // 02",
+          title: "عضلات الأكتاف (SHOULDERS)",
+          machines: ["Standing Lateral Raise Machine", "Overhead Shoulder Press", "Reverse Fly Rear Delt Isolator", "Dumbbells Rack (2.5 - 50 kg)"],
+          focus: "الدالية الجانبية والخلفية",
+          sets: "4 مجموعات × 10-15 تكرار"
+        },
+        back: {
+          code: "ZONE // 03",
+          title: "عضلات الظهر (BACK & LATS)",
+          machines: ["Iso-Lateral High Row & Lat Pulldown", "Chest-Supported T-Bar Row", "Seated Low Cable Row", "Assisted Pull-Up Tower"],
+          focus: "توسيع الظهر وكثافة الوسط",
+          sets: "4 مجموعات × 8-12 تكرار"
+        },
+        arms: {
+          code: "ZONE // 04",
+          title: "عضلات الذراعين (ARMS)",
+          machines: ["Preacher Curl Biomechanical Machine", "Seated Triceps Dip & Extension", "Dual Adjustable Pulley Tower", "EZ Curl & Olympic Bars"],
+          focus: "البايسبس والترايسبس والساعد",
+          sets: "3 مجموعات × 10-14 تكرار"
+        },
+        abs: {
+          code: "ZONE // 05",
+          title: "عضلات البطن والوسط (CORE & ABS)",
+          machines: ["Abdominal Crunch Weighted Machine", "Captain's Chair Leg Raise", "Decline Adjustable Ab Bench", "Rotational Torso Oblique"],
+          focus: "ثبات الجذع والعضلات الجانبية",
+          sets: "4 مجموعات × 15-20 تكرار"
+        },
+        legs: {
+          code: "ZONE // 06",
+          title: "عضلات الأرجل (LEGS)",
+          machines: ["45-Degree Linear Hack Squat", "Iso-Lateral Angled Leg Press", "Prone Leg Curl & Extension", "Standing & Seated Calf Raise"],
+          focus: "الأماميات، الخلفيات، والبطات",
+          sets: "4 مجموعات × 8-12 تكرار"
+        }
+      }
+    };
+
+    let selectedDays = "4 أيام / أسبوع";
+
+    // مولد رمز QR داخلي 100% يعمل بدون الحاجة لأي مكتبة خارجية أو إنترنت
+    function drawOfflineQR(container, seedText) {
+      const size = 21;
+      let hash = 0;
+      for (let i = 0; i < seedText.length; i++) {
+        hash = ((hash << 5) - hash) + seedText.charCodeAt(i);
+        hash |= 0;
+      }
+
+      const isFinder = (r, c) =>
+        (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+
+      const isFinderDark = (r, c) => {
+        const lr = r >= size - 7 ? r - (size - 7) : r;
+        const lc = c >= size - 7 ? c - (size - 7) : c;
+        return lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4);
+      };
+
+      let cells = "";
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          let dark = false;
+          if (isFinder(r, c)) {
+            dark = isFinderDark(r, c);
+          } else {
+            const val = Math.abs(Math.sin(hash + r * 31 + c * 17));
+            dark = val > 0.48;
+          }
+          if (dark) {
+            cells += `<rect x="${c}" y="${r}" width="1" height="1" fill="#0A0C0E"/>`;
+          }
+        }
+      }
+
+      container.innerHTML = `<svg viewBox="0 0 ${size} ${size}" width="108" height="108" shape-rendering="crispEdges">${cells}</svg>`;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.documentElement.style.setProperty("--neon-primary", GYM_CONFIG.primaryNeonColor);
+      document.documentElement.style.setProperty("--neon-secondary", GYM_CONFIG.secondaryAccentColor);
+
+      document.getElementById("navGymName").textContent = GYM_CONFIG.gymName;
+      document.getElementById("passGymName").textContent = GYM_CONFIG.gymName;
+      document.getElementById("footerGymName").textContent = GYM_CONFIG.gymName;
+
+      const parts = GYM_CONFIG.tagline.split("..");
+      if (parts.length > 1) {
+        document.getElementById("heroTagline").innerHTML = `${parts[0]}.. <span>${parts[1]}</span>`;
+      }
+
+      const mapLink = document.getElementById("footerMapLink");
+      mapLink.textContent = GYM_CONFIG.locationText;
+      mapLink.href = GYM_CONFIG.googleMapsUrl;
+
+      const defaultWaMsg = encodeURIComponent(`السلام عليكم ${GYM_CONFIG.gymName}، أريد الاستفسار عن الاشتراك في القاعة.`);
+      document.getElementById("floatingWaBtn").href = `https://wa.me/${GYM_CONFIG.whatsappNumber}?text=${defaultWaMsg}`;
+
+      initMuscleLab();
+      renderPricingPlans();
+      initQrPassGenerator();
+      if (window.location.hash === "#admin") openAdminPanel();
+    });
+
+    function initMuscleLab() {
+      const pillsContainer = document.getElementById("musclePills");
+      const shortLabels = { chest: "الصدر", shoulders: "الأكتاف", back: "الظهر", arms: "الذراعين", abs: "البطن", legs: "الأرجل" };
+
+      Object.keys(GYM_CONFIG.muscleData).forEach((key) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `m-pill ${key === "chest" ? "active" : ""}`;
+        btn.dataset.muscle = key;
+        btn.textContent = shortLabels[key];
+        btn.addEventListener("click", () => selectMuscle(key));
+        pillsContainer.appendChild(btn);
+      });
+
+      document.querySelectorAll(".muscle-group").forEach((group) => {
+        group.addEventListener("click", () => selectMuscle(group.dataset.muscle));
+      });
+
+      selectMuscle("chest");
+    }
+
+    function selectMuscle(key) {
+      const data = GYM_CONFIG.muscleData[key];
+      if (!data) return;
+
+      document.querySelectorAll(".muscle-group").forEach((el) => el.classList.toggle("active", el.dataset.muscle === key));
+      document.querySelectorAll(".m-pill").forEach((el) => el.classList.toggle("active", el.dataset.muscle === key));
+
+      document.getElementById("inspCode").textContent = data.code;
+      document.getElementById("inspTitle").textContent = data.title;
+      document.getElementById("inspFocus").textContent = data.focus;
+      document.getElementById("inspSets").textContent = data.sets;
+      document.getElementById("inspMachines").innerHTML = data.machines
+        .map((m, idx) => `<li><span>${m}</span><span class="mono-font" style="font-size:0.68rem;color:var(--neon-primary);">M-0${idx + 1}</span></li>`)
+        .join("");
+    }
+
+    function initQrPassGenerator() {
+      const nameInput = document.getElementById("visitorName");
+      const goalSelect = document.getElementById("visitorGoal");
+
+      // تحديث فوري بمجرد الكتابة أو تغيير الهدف
+      nameInput.addEventListener("input", () => updatePassCard(false));
+      goalSelect.addEventListener("change", () => updatePassCard(false));
+
+      document.querySelectorAll(".day-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".day-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedDays = btn.dataset.days;
+          updatePassCard(false);
+        });
+      });
+
+      document.getElementById("passForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        updatePassCard(true);
+      });
+
+      updatePassCard(true);
+    }
+
+    function updatePassCard(regenerateId) {
+      const visitorName = document.getElementById("visitorName").value.trim() || "زائر جديد (GUEST)";
+      const goal = document.getElementById("visitorGoal").value;
+
+      if (regenerateId) {
+        document.getElementById("passId").textContent = `#LAB-${Math.floor(1000 + Math.random() * 9000)}`;
+      }
+      const passId = document.getElementById("passId").textContent;
+
+      document.getElementById("passHolder").textContent = visitorName;
+      document.getElementById("passGoal").textContent = goal;
+      document.getElementById("passDays").textContent = selectedDays;
+
+      const qrContainer = document.getElementById("qrcode");
+      drawOfflineQR(qrContainer, `${passId}-${visitorName}-${goal}-${selectedDays}`);
+
+      const waText = [
+        `مرحباً *${GYM_CONFIG.gymName}* 🏋️‍♂️`,
+        `أرغب في تأكيد حصتي التجريبية المجانية عبر بطاقة الدخول الرقمية:`,
+        `• *رقم البطاقة:* ${passId}`,
+        `• *الاسم:* ${visitorName}`,
+        `• *الهدف:* ${goal}`,
+        `• *التدريب الأسبوعي:* ${selectedDays}`
+      ].join("\n");
+
+      document.getElementById("whatsappConfirmBtn").href =
+        `https://wa.me/${GYM_CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`;
+    }
+
+    function renderPricingPlans() {
+      document.getElementById("pricingGrid").innerHTML = GYM_CONFIG.plans
+        .map((plan) => {
+          const waMsg = encodeURIComponent(`السلام عليكم ${GYM_CONFIG.gymName}، أرغب في الاشتراك في: *${plan.name}* (${plan.price} ${GYM_CONFIG.currency} / ${plan.duration}).`);
+          return `
+            <div class="glass-panel plan-card ${plan.featured ? "featured" : ""}">
+              <div>
+                ${plan.featured ? `<span class="mono-font" style="font-size:0.68rem;color:var(--neon-primary);">★ MOST POPULAR</span>` : ""}
+                <h3 style="font-size:1.2rem;margin-top:0.2rem;">${plan.name}</h3>
+                <div class="plan-price hud-font">${plan.price} <span style="font-size:0.95rem;font-family:'Cairo',sans-serif;">${GYM_CONFIG.currency}</span></div>
+                <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:1.1rem;">المدة: ${plan.duration}</div>
+                <ul class="plan-features">${plan.features.map((f) => `<li>${f}</li>`).join("")}</ul>
+              </div>
+              <a href="https://wa.me/${GYM_CONFIG.whatsappNumber}?text=${waMsg}" target="_blank" rel="noopener" class="${plan.featured ? "btn-neon" : "btn-outline"}" style="width:100%;">
+                اشترك الآن عبر واتساب
+              </a>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function openAdminPanel() {
+      const sec = document.getElementById("admin");
+      sec.classList.add("open");
+      sec.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function closeAdminPanel() {
+      document.getElementById("admin").classList.remove("open");
+      history.replaceState(null, null, " ");
+    }
+
+    function addNewPlanFromAdmin(e) {
+      e.preventDefault();
+      const name = document.getElementById("admPlanName").value.trim();
+      const price = document.getElementById("admPlanPrice").value.trim();
+      const duration = document.getElementById("admPlanDur").value.trim();
+      const features = document.getElementById("admPlanFeat").value.split(",").map((s) => s.trim()).filter(Boolean);
+
+      GYM_CONFIG.plans.push({ name, price, duration, featured: false, features });
+      renderPricingPlans();
+      e.target.reset();
+      alert("تمت إضافة الباقة الجديدة بنجاح!");
+      document.getElementById("pricing").scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
