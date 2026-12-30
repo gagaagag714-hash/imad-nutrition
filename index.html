@@ -10,7 +10,7 @@
   <link rel="icon" type="image/jpeg" href="https://i.ibb.co/hRbg6jLT/business-facebook-com-20261229-105136-image.jpg" />
   <link rel="apple-touch-icon" href="https://i.ibb.co/hRbg6jLT/business-facebook-com-20261229-105136-image.jpg" />
 
-  <!-- صورة وعنوان المشاركة عند إرسال الرابط (Open Graph / WhatsApp / Facebook) -->
+  <!-- Open Graph / WhatsApp / Facebook -->
   <meta property="og:title" content="Imad Nutrition | المكملات الغذائية الأصلية" />
   <meta property="og:description" content="مكملات غذائية أصلية - توصيل لـ 58 ولاية (للمنزل أو المكتب). اطلب الآن عبر واتساب!" />
   <meta property="og:image" content="https://i.ibb.co/hRbg6jLT/business-facebook-com-20261229-105136-image.jpg" />
@@ -23,6 +23,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- أيقونات Phosphor Icons الاحترافية -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -59,52 +62,100 @@
       font-family: 'Montserrat', sans-serif;
     }
 
-    /* خلفية الواجهة الرئيسية */
+    /* خلفية الهيرو متوافقة مع iPhone / Safari */
     .hero-bg {
       background-image:
-        linear-gradient(180deg, rgba(10,10,12,0.72) 0%, rgba(10,10,12,0.82) 60%, #0A0A0C 100%),
+        linear-gradient(180deg, rgba(10,10,12,0.72) 0%, rgba(10,10,12,0.84) 60%, #0A0A0C 100%),
         url('https://i.ibb.co/MkyJtq55/Gemini-Generated-Image-0c59f8490f24112a.jpg');
       background-size: cover;
       background-position: center;
-      background-attachment: fixed;
+      background-attachment: scroll;
+    }
+    @media (min-width: 1024px) {
+      .hero-bg {
+        background-attachment: fixed;
+      }
     }
 
-    /* تأثير البطاقة الاحترافية البارزة */
+    /* بطاقات المنتجات المحسّنة */
     .product-card {
-      background: linear-gradient(160deg, rgba(24,24,30,0.95) 0%, rgba(14,14,18,0.98) 100%);
+      position: relative;
+      background: linear-gradient(165deg, rgba(24,24,30,0.96) 0%, rgba(13,13,17,0.98) 100%);
       border: 1px solid rgba(255,255,255,0.08);
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
                   box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
                   border-color 0.35s ease;
     }
+    .product-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 1.5rem;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(229,9,20,0.45), transparent 45%, rgba(255,255,255,0.08));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
     .product-card:hover {
-      transform: translateY(-8px) scale(1.015);
-      border-color: rgba(229, 9, 20, 0.65);
-      box-shadow: 0 22px 45px -12px rgba(229, 9, 20, 0.25), 0 0 0 1px rgba(229, 9, 20, 0.2);
+      transform: translateY(-7px);
+      border-color: rgba(229, 9, 20, 0.55);
+      box-shadow: 0 24px 48px -14px rgba(229, 9, 20, 0.28), 0 0 0 1px rgba(229, 9, 20, 0.15);
+    }
+    .product-card:hover::before {
+      opacity: 1;
+    }
+    .product-card:hover .card-arrow {
+      transform: translateX(-4px);
+    }
+    html[dir="ltr"] .product-card:hover .card-arrow {
+      transform: translateX(4px);
     }
 
-    /* حركة تكبير البطاقة عند فتحها */
     @keyframes cardExpand {
-      from { opacity: 0; transform: scale(0.86) translateY(20px); }
+      from { opacity: 0; transform: scale(0.92) translateY(16px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
     .animate-card-expand {
-      animation: cardExpand 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: cardExpand 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* شريط تمرير أنيق */
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #0A0A0C; }
     ::-webkit-scrollbar-thumb { background: #2A2A32; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #E50914; }
   </style>
+
+  <!-- إعداد Meta Pixel (ضع رقم البيكسل هنا لتفعيله تلقائياً) -->
+  <script>
+    const META_PIXEL_ID = ""; // مثال: "123456789012345"
+    if (META_PIXEL_ID) {
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', META_PIXEL_ID);
+      fbq('track', 'PageView');
+    }
+    function trackPixel(eventName, params) {
+      if (typeof window.fbq === 'function' && META_PIXEL_ID) {
+        window.fbq('track', eventName, params || {});
+      }
+    }
+  </script>
 </head>
 <body class="antialiased selection:bg-brand-red selection:text-white">
 
   <!-- الشريط العلوي (Navbar) -->
-  <header class="fixed top-0 inset-x-0 z-40 bg-[#0A0A0C]/80 backdrop-blur-xl border-b border-white/10">
+  <header class="fixed top-0 inset-x-0 z-40 bg-[#0A0A0C]/85 backdrop-blur-xl border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
-      <!-- الشعار والاسم -->
       <a href="#" class="flex items-center gap-3 group">
         <img src="https://i.ibb.co/hRbg6jLT/business-facebook-com-20261229-105136-image.jpg"
              alt="Imad Nutrition Logo"
@@ -119,23 +170,23 @@
         </div>
       </a>
 
-      <!-- روابط سريعة -->
       <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-zinc-300">
         <a href="#featured" class="hover:text-white transition" data-i18n="nav_featured">المنتج الرئيسي</a>
         <a href="#products" class="hover:text-white transition" data-i18n="nav_products">المنتجات</a>
         <a href="#features" class="hover:text-white transition" data-i18n="nav_features">المميزات</a>
-        <a href="#social" class="hover:text-white transition" data-i18n="nav_contact">تواصل معنا</a>
+        <a href="#social" class="hover:text-white transition" data-i18n="nav_contact">الموقع والتواصل</a>
       </nav>
 
-      <!-- تبديل اللغة + واتساب -->
       <div class="flex items-center gap-2.5">
         <button id="langToggle"
-                onclick="toggleLanguage()"
-                class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-bold text-white transition">
-          FR
+                onclick="window.toggleLanguage()"
+                class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-bold text-white transition flex items-center gap-1.5">
+          <i class="ph-bold ph-globe text-brand-red"></i>
+          <span id="langLabel">FR</span>
         </button>
-        <a href="https://wa.me/213556424974" target="_blank" rel="noopener"
+        <a href="https://wa.me/213556121974" target="_blank" rel="noopener"
            class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-red hover:bg-brand-redHover text-white text-sm font-bold shadow-lg shadow-brand-red/25 transition">
+          <i class="ph-fill ph-whatsapp-logo text-lg"></i>
           <span data-i18n="nav_whatsapp">اطلب عبر واتساب</span>
         </a>
       </div>
@@ -147,10 +198,9 @@
     <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0C] via-transparent to-transparent pointer-events-none"></div>
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 w-full grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-      <!-- النص الترحيبي -->
       <div class="lg:col-span-7 text-center lg:text-start">
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-red/15 border border-brand-red/40 text-brand-red text-xs sm:text-sm font-bold mb-6">
-          <span class="w-2 h-2 rounded-full bg-brand-red animate-pulse"></span>
+          <i class="ph-fill ph-truck text-base"></i>
           <span data-i18n="hero_badge">توصيل لـ 58 ولاية • للمنزل والمكتب</span>
         </div>
 
@@ -164,90 +214,60 @@
 
         <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
           <a href="#products"
-             class="px-7 py-3.5 rounded-2xl bg-brand-red hover:bg-brand-redHover text-white font-extrabold text-sm sm:text-base shadow-xl shadow-brand-red/30 transition transform hover:-translate-y-0.5"
-             data-i18n="hero_cta_browse">
-            تصفح المنتجات
+             class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-brand-red hover:bg-brand-redHover text-white font-extrabold text-sm sm:text-base shadow-xl shadow-brand-red/30 transition transform hover:-translate-y-0.5">
+            <i class="ph-bold ph-shopping-bag text-lg"></i>
+            <span data-i18n="hero_cta_browse">تصفح المنتجات</span>
           </a>
-          <a href="https://wa.me/213556424974?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D8%AD%D9%88%D9%84%20%D8%A7%D9%84%D9%85%D9%83%D9%85%D9%84%D8%A7%D8%AA"
-             target="_blank" rel="noopener"
-             class="px-7 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/20 text-white font-bold text-sm sm:text-base transition"
-             data-i18n="hero_cta_wa">
-            استشارة مجانية عبر واتساب
+          <a href="https://maps.app.goo.gl/mv95hWtyD9gY5Z878?g_st=ic" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/20 text-white font-bold text-sm sm:text-base transition">
+            <i class="ph-fill ph-map-pin text-brand-red text-lg"></i>
+            <span data-i18n="hero_cta_map">موقع المحل على الخريطة</span>
           </a>
         </div>
       </div>
 
-      <!-- المنتج الرئيسي البارز دائماً في الواجهة -->
-      <div class="lg:col-span-5">
-        <div id="heroFeaturedCard"
-             onclick="openProductModal(1)"
-             class="cursor-pointer group relative rounded-3xl p-5 sm:p-6 bg-zinc-900/75 backdrop-blur-xl border border-brand-red/40 shadow-2xl shadow-brand-red/20 hover:border-brand-red transition duration-300">
-          <div class="absolute -top-3.5 start-6 px-3.5 py-1 rounded-full bg-brand-red text-white text-xs font-extrabold tracking-wide shadow-lg"
-               data-i18n="featured_badge">
-            ★ المنتج الرئيسي • الأكثر طلباً
-          </div>
-
-          <div class="relative overflow-hidden rounded-2xl bg-zinc-950/90 aspect-[4/3] mb-5 flex items-center justify-center">
-            <img src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=900&q=80"
-                 alt="Whey Protein"
-                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-            <span class="absolute bottom-3 start-3 px-3 py-1 rounded-lg bg-black/70 backdrop-blur-md border border-white/15 text-xs font-bold text-zinc-200"
-                  data-i18n="price_by_brand">
-              السعر حسب الشركة
-            </span>
-          </div>
-
-          <h2 class="text-2xl font-black text-white mb-2 group-hover:text-brand-red transition" data-i18n="feat_title">
-            واي بروتين (Whey Protein)
-          </h2>
-          <p class="text-sm text-zinc-300 leading-relaxed mb-5" data-i18n="feat_desc">
-            الأساس اليومي لتغطية احتياجك من البروتين، متوفر بنكهات الشوكولاتة والفانيليا بأحجام متعددة حسب الشركة.
-          </p>
-
-          <div class="flex items-center justify-between pt-4 border-t border-white/10">
-            <span class="text-xs sm:text-sm font-bold text-zinc-300" data-i18n="click_to_expand">
-              اضغط لتكبير البطاقة والطلب
-            </span>
-            <span class="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-brand-red text-white text-xs sm:text-sm font-bold group-hover:bg-brand-redHover transition"
-                  data-i18n="btn_details">
-              عرض التفاصيل
-            </span>
-          </div>
-        </div>
-      </div>
+      <!-- المنتج الرئيسي البارز دائماً -->
+      <div class="lg:col-span-5" id="heroFeaturedContainer"></div>
     </div>
   </section>
 
-  <!-- شريط المميزات (Trust Bar) -->
+  <!-- شريط المميزات بأيقونات Vector احترافية -->
   <section id="features" class="border-y border-white/10 bg-[#0E0E12]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center sm:text-start">
       <div class="flex flex-col sm:flex-row items-center gap-3.5">
-        <div class="w-12 h-12 rounded-2xl bg-brand-red/15 border border-brand-red/30 flex items-center justify-center text-brand-red font-black text-xl">✓</div>
+        <div class="w-12 h-12 rounded-2xl bg-brand-red/15 border border-brand-red/30 flex items-center justify-center text-brand-red shrink-0">
+          <i class="ph-fill ph-seal-check text-2xl"></i>
+        </div>
         <div>
           <h3 class="text-sm font-extrabold text-white" data-i18n="trust_1_t">منتجات أصلية</h3>
           <p class="text-xs text-zinc-400" data-i18n="trust_1_d">من شركات عالمية موثوقة</p>
         </div>
       </div>
       <div class="flex flex-col sm:flex-row items-center gap-3.5">
-        <div class="w-12 h-12 rounded-2xl bg-brand-red/15 border border-brand-red/30 flex items-center justify-center text-brand-red font-black text-xl">58</div>
+        <div class="w-12 h-12 rounded-2xl bg-brand-red/15 border border-brand-red/30 flex items-center justify-center text-brand-red shrink-0">
+          <i class="ph-fill ph-truck text-2xl"></i>
+        </div>
         <div>
           <h3 class="text-sm font-extrabold text-white" data-i18n="trust_2_t">توصيل لكل الولايات</h3>
           <p class="text-xs text-zinc-400" data-i18n="trust_2_d">للمنزل أو المكتب (Stop Desk)</p>
         </div>
       </div>
       <div class="flex flex-col sm:flex-row items-center gap-3.5">
-        <div class="w-12 h-12 rounded-2xl bg-brand-red/15 border border-brand-red/30 flex items-center justify-center text-brand-red font-black text-xl">💬</div>
+        <div class="w-12 h-12 rounded-2xl bg-brand-red/15 border border-brand-red/30 flex items-center justify-center text-brand-red shrink-0">
+          <i class="ph-fill ph-whatsapp-logo text-2xl"></i>
+        </div>
         <div>
           <h3 class="text-sm font-extrabold text-white" data-i18n="trust_3_t">أسعار حسب الشركة</h3>
           <p class="text-xs text-zinc-400" data-i18n="trust_3_d">تأكيد سريع عبر واتساب</p>
         </div>
       </div>
       <div class="flex flex-col sm:flex-row items-center gap-3.5">
-        <div class="w-12 h-12 rounded-2xl bg-brand-red/15 border border-brand-red/30 flex items-center justify-center text-brand-red font-black text-xl">⚡</div>
+        <div class="w-12 h-12 rounded-2xl bg-brand-red/15 border border-brand-red/30 flex items-center justify-center text-brand-red shrink-0">
+          <i class="ph-fill ph-map-pin-line text-2xl"></i>
+        </div>
         <div>
-          <h3 class="text-sm font-extrabold text-white" data-i18n="trust_4_t">استشارة رياضية</h3>
-          <p class="text-xs text-zinc-400" data-i18n="trust_4_d">اختر المكمل المناسب لهدفك</p>
+          <h3 class="text-sm font-extrabold text-white" data-i18n="trust_4_t">استشارة وموقع واضح</h3>
+          <p class="text-xs text-zinc-400" data-i18n="trust_4_d">متوفر على خرائط Google</p>
         </div>
       </div>
     </div>
@@ -257,8 +277,9 @@
   <section id="products" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
       <div>
-        <span class="text-xs font-extrabold uppercase tracking-widest text-brand-red" data-i18n="catalog_eyebrow">
-          المنتجات الأساسية
+        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-brand-red">
+          <i class="ph-fill ph-barbell text-sm"></i>
+          <span data-i18n="catalog_eyebrow">المنتجات الأساسية</span>
         </span>
         <h2 class="text-3xl sm:text-4xl font-black text-white mt-1.5" data-i18n="catalog_title">
           اكتشف مكملاتنا الغذائية
@@ -269,14 +290,11 @@
       </div>
     </div>
 
-    <!-- فلتر التصنيفات -->
     <div id="categoryFilters" class="flex flex-wrap gap-2.5 mb-10"></div>
-
-    <!-- شبكة المنتجات -->
     <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"></div>
   </section>
 
-  <!-- الفوتر والتواصل الاجتماعي -->
+  <!-- الفوتر والموقع والتواصل الاجتماعي -->
   <footer id="social" class="border-t border-white/10 bg-[#070709] pt-14 pb-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
@@ -287,16 +305,22 @@
                  class="w-12 h-12 rounded-full object-cover border-2 border-brand-red" />
             <span class="text-xl font-black text-white">IMAD <span class="text-brand-red">NUTRITION</span></span>
           </div>
-          <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="footer_about">
+          <p class="text-sm text-zinc-400 leading-relaxed mb-4" data-i18n="footer_about">
             وجهتك للمكملات الغذائية الأصلية في الجزائر. خدمة توصيل متوفرة إلى 58 ولاية للمنزل أو المكتب.
           </p>
+          <a href="https://maps.app.goo.gl/mv95hWtyD9gY5Z878?g_st=ic" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-red/15 hover:bg-brand-red border border-brand-red/40 text-xs font-bold text-white transition">
+            <i class="ph-fill ph-map-pin text-base"></i>
+            <span data-i18n="footer_map_btn">فتح موقع المحل على Google Maps</span>
+          </a>
         </div>
 
         <div>
           <h4 class="text-sm font-extrabold text-white mb-4" data-i18n="footer_order">للطلب والاستفسار</h4>
-          <a href="https://wa.me/213556424974" target="_blank" rel="noopener"
+          <a href="https://wa.me/213556121974" target="_blank" rel="noopener"
              class="inline-flex items-center gap-2 text-lg font-black text-white hover:text-brand-red transition" dir="ltr">
-            +213 556 42 49 74
+            <i class="ph-fill ph-phone-call text-brand-red text-xl"></i>
+            +213 556 12 19 74
           </a>
           <p class="text-xs text-zinc-500 mt-2" data-i18n="footer_wa_note">
             استقبال الطلبات وتأكيد الأسعار حسب الشركة مباشرة عبر واتساب.
@@ -305,67 +329,75 @@
 
         <div>
           <h4 class="text-sm font-extrabold text-white mb-4" data-i18n="footer_follow">تابعنا على مواقع التواصل</h4>
-          <div class="flex flex-wrap gap-3">
+          <div class="flex flex-wrap gap-2.5">
             <a href="https://web.facebook.com/boukhetta.elfarouk.imad.eddine?locale=ar_AR" target="_blank" rel="noopener"
-               class="px-4 py-2 rounded-xl bg-white/5 hover:bg-brand-red border border-white/10 text-xs font-bold text-white transition">
-              Facebook
+               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-brand-red border border-white/10 text-xs font-bold text-white transition">
+              <i class="ph-fill ph-facebook-logo text-base"></i>
+              <span>Facebook</span>
             </a>
             <a href="https://www.instagram.com/imad_nutrition" target="_blank" rel="noopener"
-               class="px-4 py-2 rounded-xl bg-white/5 hover:bg-brand-red border border-white/10 text-xs font-bold text-white transition">
-              Instagram
+               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-brand-red border border-white/10 text-xs font-bold text-white transition">
+              <i class="ph-fill ph-instagram-logo text-base"></i>
+              <span>Instagram</span>
             </a>
             <a href="https://www.tiktok.com/@boukhetta" target="_blank" rel="noopener"
-               class="px-4 py-2 rounded-xl bg-white/5 hover:bg-brand-red border border-white/10 text-xs font-bold text-white transition">
-              TikTok
+               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-brand-red border border-white/10 text-xs font-bold text-white transition">
+              <i class="ph-fill ph-tiktok-logo text-base"></i>
+              <span>TikTok</span>
             </a>
             <a href="https://www.snapchat.com/@midoclassy" target="_blank" rel="noopener"
-               class="px-4 py-2 rounded-xl bg-white/5 hover:bg-brand-red border border-white/10 text-xs font-bold text-white transition">
-              Snapchat
+               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-brand-red border border-white/10 text-xs font-bold text-white transition">
+              <i class="ph-fill ph-snapchat-logo text-base"></i>
+              <span>Snapchat</span>
             </a>
           </div>
         </div>
       </div>
 
-      <div class="pt-6 text-center text-xs text-zinc-500">
-        © 2026 Imad Nutrition — <span data-i18n="footer_rights">جميع الحقوق محفوظة</span>.
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+        <div>© 2026 Imad Nutrition — <span data-i18n="footer_rights">جميع الحقوق محفوظة</span>.</div>
+        <button onclick="window.openAdmin()" class="inline-flex items-center gap-1.5 text-zinc-500 hover:text-brand-red transition font-semibold">
+          <i class="ph-bold ph-gear-six text-sm"></i>
+          <span>إدارة المتجر</span>
+        </button>
       </div>
     </div>
   </footer>
 
   <!-- نافذة تكبير بطاقة المنتج والطلب عبر واتساب -->
   <div id="productModal"
-       onclick="if(event.target === this) closeProductModal()"
+       onclick="if(event.target === this) window.closeProductModal()"
        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
     <div class="animate-card-expand relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#121216] border border-brand-red/40 shadow-2xl shadow-brand-red/20">
-      <button onclick="closeProductModal()"
+      <button onclick="window.closeProductModal()"
               aria-label="Close"
               class="absolute top-4 end-4 z-10 w-10 h-10 rounded-full bg-black/70 hover:bg-brand-red border border-white/15 text-white font-bold text-lg flex items-center justify-center transition">
-        ✕
+        <i class="ph-bold ph-x"></i>
       </button>
 
       <div class="grid md:grid-cols-2">
-        <!-- صورة المنتج المكبرة -->
-        <div class="relative bg-zinc-950 flex items-center justify-center min-h-[280px] md:min-h-full">
+        <div class="relative bg-zinc-950 flex items-center justify-center min-h-[260px] md:min-h-full">
           <img id="modalImg" src="" alt="" class="w-full h-full object-cover" />
           <div class="absolute inset-0 bg-gradient-to-t from-[#121216] via-transparent to-transparent md:hidden"></div>
         </div>
 
-        <!-- تفاصيل المنتج + نموذج الطلب -->
         <div class="p-6 sm:p-8 flex flex-col justify-between">
           <div>
             <span id="modalCategory"
-                  class="inline-block px-3 py-1 rounded-full bg-brand-red/15 border border-brand-red/35 text-brand-red text-xs font-extrabold mb-3"></span>
+                  class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-red/15 border border-brand-red/35 text-brand-red text-xs font-extrabold mb-3"></span>
             <h3 id="modalTitle" class="text-2xl sm:text-3xl font-black text-white mb-3"></h3>
             <p id="modalDesc" class="text-sm text-zinc-300 leading-relaxed mb-4"></p>
 
-            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 mb-5">
-              <div class="text-xs text-zinc-400 mb-1" data-i18n="modal_price_label">السعر</div>
-              <div class="text-sm font-extrabold text-brand-red" data-i18n="price_by_brand_full">
-                السعر يختلف حسب الشركة والحجم — تواصل عبر واتساب للسعر المحدث
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 mb-5 flex items-start gap-2.5">
+              <i class="ph-fill ph-tag text-brand-red text-lg mt-0.5 shrink-0"></i>
+              <div>
+                <div class="text-xs text-zinc-400 mb-0.5" data-i18n="modal_price_label">السعر</div>
+                <div class="text-sm font-extrabold text-brand-red" data-i18n="price_by_brand_full">
+                  السعر يختلف حسب الشركة والحجم — تواصل عبر واتساب للسعر المحدث
+                </div>
               </div>
             </div>
 
-            <!-- نموذج الطلب السريع -->
             <div class="space-y-3">
               <div>
                 <label class="block text-xs font-bold text-zinc-400 mb-1.5" data-i18n="lbl_wilaya">اختر الولاية (58 ولاية)</label>
@@ -396,30 +428,173 @@
             </div>
           </div>
 
-          <button onclick="sendWhatsAppOrder()"
-                  class="mt-6 w-full py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#20BD5A] text-black font-black text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2"
-                  data-i18n="btn_wa_order">
-            اطلب / اسأل عن السعر عبر واتساب
+          <button onclick="window.sendWhatsAppOrder()"
+                  class="mt-6 w-full py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#20BD5A] text-black font-black text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2">
+            <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+            <span data-i18n="btn_wa_order">اطلب / اسأل عن السعر عبر واتساب</span>
           </button>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- لوحة الإدارة (Admin Panel) -->
+  <div id="adminModal"
+       class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/90 backdrop-blur-md">
+    <div class="w-full max-w-2xl max-h-[94vh] overflow-y-auto rounded-3xl bg-[#121216] border border-brand-red/40 shadow-2xl p-5 sm:p-7">
+      <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+        <div>
+          <h3 class="text-xl font-black text-white">لوحة إدارة المنتجات</h3>
+          <p class="text-xs text-zinc-400 mt-0.5">محمية عبر Firebase • متجاوبة مع الهاتف</p>
+        </div>
+        <button onclick="window.closeAdmin()"
+                class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-red text-white font-bold flex items-center justify-center transition">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+
+      <div id="adminLoginView" class="space-y-4">
+        <p class="text-sm text-zinc-300">سجّل دخولك بحساب المدير لإضافة أو تعديل المنتجات مباشرة:</p>
+        <div>
+          <label class="block text-xs font-bold text-zinc-400 mb-1">البريد الإلكتروني</label>
+          <input id="adminEmail" type="email" dir="ltr"
+                 class="w-full px-3.5 py-3 rounded-xl bg-zinc-900 border border-white/15 text-white text-sm focus:outline-none focus:border-brand-red"
+                 placeholder="admin@imadnutrition.dz" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-zinc-400 mb-1">كلمة المرور</label>
+          <input id="adminPassword" type="password" dir="ltr"
+                 class="w-full px-3.5 py-3 rounded-xl bg-zinc-900 border border-white/15 text-white text-sm focus:outline-none focus:border-brand-red"
+                 placeholder="••••••••" />
+        </div>
+        <div id="adminAuthError" class="hidden text-xs text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl p-3"></div>
+        <button onclick="window.adminLogin()"
+                class="w-full py-3.5 rounded-2xl bg-brand-red hover:bg-brand-redHover text-white font-extrabold text-sm transition">
+          تسجيل الدخول
+        </button>
+      </div>
+
+      <div id="adminDashboardView" class="hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-white/5 rounded-2xl p-3">
+          <span id="adminUserLabel" class="text-xs text-zinc-300 font-bold" dir="ltr"></span>
+          <button onclick="window.adminLogout()" class="text-xs font-bold text-red-400 hover:text-red-300">تسجيل الخروج</button>
+        </div>
+
+        <form id="adminProductForm" onsubmit="window.saveProduct(event)" class="space-y-3 bg-zinc-900/70 border border-white/10 rounded-2xl p-4">
+          <div class="flex items-center justify-between">
+            <h4 id="adminFormTitle" class="text-sm font-black text-white">إضافة منتج جديد</h4>
+            <button type="button" onclick="window.resetAdminForm()" class="text-xs text-zinc-400 hover:text-white">تفريغ الحقول</button>
+          </div>
+          <input type="hidden" id="editDocId" />
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-zinc-400 mb-1">التصنيف</label>
+              <select id="pCat" required
+                      class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-white/15 text-white text-sm">
+                <option value="protein">بروتينات (Protéines)</option>
+                <option value="mass">ضخامة وزيادة وزن (Mass)</option>
+                <option value="energy">قوة وطاقة (Force & Énergie)</option>
+                <option value="health">صحة وفيتامينات (Santé)</option>
+                <option value="cut">تنشيف وحرق دهون (Sèche)</option>
+                <option value="snacks">سناك وإكسسوارات (Snacks)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-zinc-400 mb-1">رابط الصورة (من imgbb أو رابط مباشر)</label>
+              <input id="pImg" type="url" required dir="ltr"
+                     class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-white/15 text-white text-sm"
+                     placeholder="https://i.ibb.co/..." />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-zinc-400 mb-1">الاسم بالعربية</label>
+              <input id="pNameAr" type="text" required
+                     class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-white/15 text-white text-sm" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-zinc-400 mb-1">الاسم بالفرنسية</label>
+              <input id="pNameFr" type="text" dir="ltr"
+                     class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-white/15 text-white text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-zinc-400 mb-1">الوصف بالعربية</label>
+            <textarea id="pDescAr" rows="2" required
+                      class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-white/15 text-white text-sm"></textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-zinc-400 mb-1">الوصف بالفرنسية (اختياري)</label>
+            <textarea id="pDescFr" rows="2" dir="ltr"
+                      class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-white/15 text-white text-sm"></textarea>
+          </div>
+
+          <label class="flex items-center gap-2 text-xs font-bold text-zinc-300 cursor-pointer pt-1">
+            <input type="checkbox" id="pFeatured" class="accent-brand-red w-4 h-4" />
+            <span>جعل هذا المنتج هو المنتج الرئيسي البارز في الواجهة</span>
+          </label>
+
+          <button type="submit" id="adminSaveBtn"
+                  class="w-full py-3 rounded-xl bg-brand-red hover:bg-brand-redHover text-white font-black text-sm transition">
+            حفظ المنتج في المتجر
+          </button>
+        </form>
+
+        <div id="seedBox" class="hidden bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 text-center">
+          <p class="text-xs text-amber-200 mb-3">قاعدة بيانات Firebase فارغة حالياً. اضغط لاستيراد الـ 10 منتجات الأساسية لتعديلها أو حذفها بسهولة:</p>
+          <button onclick="window.seedDefaultProducts()"
+                  class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-black text-xs transition">
+            استيراد الـ 10 منتجات الافتراضية إلى Firebase
+          </button>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-black text-white mb-3">المنتجات الحالية (<span id="adminCount">0</span>)</h4>
+          <div id="adminProductsList" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- زر واتساب عائم -->
-  <a href="https://wa.me/213556424974" target="_blank" rel="noopener"
+  <a href="https://wa.me/213556121974" target="_blank" rel="noopener"
      aria-label="WhatsApp"
-     class="fixed bottom-5 end-5 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20BD5A] text-black font-black shadow-2xl flex items-center justify-center text-2xl hover:scale-110 transition">
-    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
-      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .41-.07.64.49.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.67.79 1.96.93.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
-    </svg>
+     class="fixed bottom-5 end-5 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20BD5A] text-black font-black shadow-2xl flex items-center justify-center text-3xl hover:scale-110 transition">
+    <i class="ph-fill ph-whatsapp-logo"></i>
   </a>
 
-  <script>
-    const WHATSAPP_NUMBER = "213556424974";
+  <!-- Firebase + منطق المتجر ولوحة الإدارة -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+    import {
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyABKN2D5sACM15_2Eucg2ePn5yC68MwbRg",
+      authDomain: "imad-nutrition.firebaseapp.com",
+      projectId: "imad-nutrition",
+      storageBucket: "imad-nutrition.firebasestorage.app",
+      messagingSenderId: "513877235210",
+      appId: "1:513877235210:web:707977630b3d28430cf1f3",
+      measurementId: "G-CQ8795B50G"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    const WHATSAPP_NUMBER = "213556121974";
     let currentLang = "ar";
     let currentCategory = "all";
     let activeProduct = null;
+    let usingFirebaseData = false;
 
     const WILAYAS = [
       "01 - أدرار", "02 - الشلف", "03 - الأغواط", "04 - أم البواقي", "05 - باتنة", "06 - بجاية",
@@ -435,148 +610,99 @@
     ];
 
     const CATEGORIES = [
-      { id: "all", ar: "الكل", fr: "Tout" },
-      { id: "protein", ar: "بروتينات", fr: "Protéines" },
-      { id: "mass", ar: "ضخامة وزيادة وزن", fr: "Prise de Masse" },
-      { id: "energy", ar: "قوة وطاقة", fr: "Force & Énergie" },
-      { id: "health", ar: "صحة وفيتامينات", fr: "Santé & Vitamines" },
-      { id: "cut", ar: "تنشيف وحرق دهون", fr: "Sèche & Brûleurs" },
-      { id: "snacks", ar: "سناك وإكسسوارات", fr: "Snacks & Accessoires" }
+      { id: "all", ar: "الكل", fr: "Tout", icon: "ph-squares-four" },
+      { id: "protein", ar: "بروتينات", fr: "Protéines", icon: "ph-fire" },
+      { id: "mass", ar: "ضخامة وزيادة وزن", fr: "Prise de Masse", icon: "ph-barbell" },
+      { id: "energy", ar: "قوة وطاقة", fr: "Force & Énergie", icon: "ph-lightning" },
+      { id: "health", ar: "صحة وفيتامينات", fr: "Santé & Vitamines", icon: "ph-heartbeat" },
+      { id: "cut", ar: "تنشيف وحرق دهون", fr: "Sèche & Brûleurs", icon: "ph-flame" },
+      { id: "snacks", ar: "سناك وإكسسوارات", fr: "Snacks & Accessoires", icon: "ph-cookie" }
     ];
 
-    const PRODUCTS = [
+    const DEFAULT_PRODUCTS = [
       {
-        id: 1,
+        id: "def-1",
         cat: "protein",
         featured: true,
         img: "https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=900&q=80",
-        ar: {
-          name: "واي بروتين (Whey Protein)",
-          desc: "المنتج الأول لتغطية الاحتياج اليومي من البروتين. متوفر بنكهات الشوكولاتة والفانيليا بأحجام مختلفة حسب الشركة."
-        },
-        fr: {
-          name: "Whey Protein (Concentrate/Blend)",
-          desc: "Le produit n°1 pour couvrir vos besoins quotidiens en protéines. Disponible en plusieurs saveurs et formats selon la marque."
-        }
+        ar: { name: "واي بروتين (Whey Protein)", desc: "المنتج الأول لتغطية الاحتياج اليومي من البروتين. متوفر بنكهات الشوكولاتة والفانيليا بأحجام مختلفة حسب الشركة." },
+        fr: { name: "Whey Protein (Concentrate/Blend)", desc: "Le produit n°1 pour couvrir vos besoins quotidiens en protéines. Disponible en plusieurs saveurs et formats selon la marque." }
       },
       {
-        id: 2,
+        id: "def-2",
         cat: "energy",
+        featured: false,
         img: "https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?auto=format&fit=crop&w=900&q=80",
-        ar: {
-          name: "كرياتين مونوهيدرات (Creatine)",
-          desc: "الأكثر مبيعاً لزيادة القوة العضلية والأداء أثناء التمرين. صيغة بودرة بدون نكهة لسهولة الخلط."
-        },
-        fr: {
-          name: "Créatine Monohydrate",
-          desc: "Indispensable pour augmenter la force et la performance à l'entraînement. Poudre sans arôme facile à mélanger."
-        }
+        ar: { name: "كرياتين مونوهيدرات (Creatine)", desc: "الأكثر مبيعاً لزيادة القوة العضلية والأداء أثناء التمرين. صيغة بودرة بدون نكهة لسهولة الخلط." },
+        fr: { name: "Créatine Monohydrate", desc: "Indispensable pour augmenter la force et la performance à l'entraînement. Poudre sans arôme facile à mélanger." }
       },
       {
-        id: 3,
+        id: "def-3",
         cat: "mass",
-        img: "https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=900&q=80",
-        ar: {
-          name: "ماس جينر (Mass Gainer)",
-          desc: "مخصص للمبتدئين والنحيفين الباحثين عن زيادة الوزن بسرعة. يتوفر بخيارات عالية أو متوسطة السعرات."
-        },
-        fr: {
-          name: "Mass Gainer",
-          desc: "Idéal pour les débutants et les personnes cherchant à prendre du poids rapidement. Versions haute ou moyenne calories."
-        }
+        featured: false,
+        img: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=80",
+        ar: { name: "ماس جينر (Mass Gainer)", desc: "مخصص للمبتدئين والنحيفين الباحثين عن زيادة الوزن بسرعة. يتوفر بخيارات عالية أو متوسطة السعرات." },
+        fr: { name: "Mass Gainer", desc: "Idéal pour les débutants et les personnes cherchant à prendre du poids rapidement. Versions haute ou moyenne calories." }
       },
       {
-        id: 4,
+        id: "def-4",
         cat: "protein",
-        img: "https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?auto=format&fit=crop&w=900&q=80",
-        ar: {
-          name: "واي أيزوليت (Whey Isolate)",
-          desc: "بروتين نقي سريع الامتصاص شبه خالي من السكر واللاكتوز، مثالي لمرحلة التنشيف أو من لديهم حساسية اللاكتوز."
-        },
-        fr: {
-          name: "Whey Isolate",
-          desc: "Protéine pure à absorption rapide, très pauvre en sucre et lactose. Parfaite en période de sèche."
-        }
+        featured: false,
+        img: "https://images.unsplash.com/photo-1610725664285-7c57e6eeac3f?auto=format&fit=crop&w=900&q=80",
+        ar: { name: "واي أيزوليت (Whey Isolate)", desc: "بروتين نقي سريع الامتصاص شبه خالي من السكر واللاكتوز، مثالي لمرحلة التنشيف أو من لديهم حساسية اللاكتوز." },
+        fr: { name: "Whey Isolate", desc: "Protéine pure à absorption rapide, très pauvre en sucre et lactose. Parfaite en période de sèche." }
       },
       {
-        id: 5,
+        id: "def-5",
         cat: "energy",
+        featured: false,
         img: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80",
-        ar: {
-          name: "بري وورك آوت (Pre-Workout)",
-          desc: "لزيادة الطاقة، التركيز الذهني، وضخ الدم قبل التمرين مباشرة لتحقيق أقصى استفادة من الحصة."
-        },
-        fr: {
-          name: "Pre-Workout",
-          desc: "Booste votre énergie, votre concentration et la congestion musculaire avant chaque séance d'entraînement."
-        }
+        ar: { name: "بري وورك آوت (Pre-Workout)", desc: "لزيادة الطاقة، التركيز الذهني، وضخ الدم قبل التمرين مباشرة لتحقيق أقصى استفادة من الحصة." },
+        fr: { name: "Pre-Workout", desc: "Booste votre énergie, votre concentration et la congestion musculaire avant chaque séance d'entraînement." }
       },
       {
-        id: 6,
+        id: "def-6",
         cat: "energy",
-        img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=900&q=80",
-        ar: {
-          name: "أحماض أمينية (EAA / BCAA)",
-          desc: "مكمل مساعد أثناء التمرين لدعم الاستشفاء وتقليل الهدم العضلي. يُنصح به بجانب البروتين والكرياتين."
-        },
-        fr: {
-          name: "Acides Aminés (EAA / BCAA)",
-          desc: "Complément intra-entraînement pour soutenir la récupération et limiter le catabolisme musculaire."
-        }
+        featured: false,
+        img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80",
+        ar: { name: "أحماض أمينية (EAA / BCAA)", desc: "مكمل مساعد أثناء التمرين لدعم الاستشفاء وتقليل الهدم العضلي. يُنصح به بجانب البروتين والكرياتين." },
+        fr: { name: "Acides Aminés (EAA / BCAA)", desc: "Complément intra-entraînement pour soutenir la récupération et limiter le catabolisme musculaire." }
       },
       {
-        id: 7,
+        id: "def-7",
         cat: "health",
+        featured: false,
         img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=900&q=80",
-        ar: {
-          name: "أوميغا 3 (Omega-3)",
-          desc: "أساسي لصحة القلب والمفاصل وتقليل الالتهابات لدى الرياضيين وغير الرياضيين على حد سواء."
-        },
-        fr: {
-          name: "Oméga-3",
-          desc: "Essentiel pour la santé du cœur, des articulations et la réduction des inflammations."
-        }
+        ar: { name: "أوميغا 3 (Omega-3)", desc: "أساسي لصحة القلب والمفاصل وتقليل الالتهابات لدى الرياضيين وغير الرياضيين على حد سواء." },
+        fr: { name: "Oméga-3", desc: "Essentiel pour la santé du cœur, des articulations et la réduction des inflammations." }
       },
       {
-        id: 8,
+        id: "def-8",
         cat: "health",
+        featured: false,
         img: "https://images.unsplash.com/photo-1550572017-edd951aa8f72?auto=format&fit=crop&w=900&q=80",
-        ar: {
-          name: "مالتي فيتامين للرياضيين (Multivitamin)",
-          desc: "تركيبة متكاملة من الفيتامينات والمعادن لدعم المناعة والطاقة اليومية وتعويض نقص التغذية."
-        },
-        fr: {
-          name: "Multivitamines Sport",
-          desc: "Formule complète en vitamines et minéraux pour soutenir l'immunité et l'énergie au quotidien."
-        }
+        ar: { name: "مالتي فيتامين للرياضيين (Multivitamin)", desc: "تركيبة متكاملة من الفيتامينات والمعادن لدعم المناعة والطاقة اليومية وتعويض نقص التغذية." },
+        fr: { name: "Multivitamines Sport", desc: "Formule complète en vitamines et minéraux pour soutenir l'immunité et l'énergie au quotidien." }
       },
       {
-        id: 9,
+        id: "def-9",
         cat: "cut",
-        img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=900&q=80",
-        ar: {
-          name: "إل-كارنيتين / حارق دهون",
-          desc: "يدعم مرحلة التنشيف وخسارة الوزن؛ متوفر بخيار بدون منبهات (L-Carnitine) أو مع كافيين."
-        },
-        fr: {
-          name: "L-Carnitine / Brûleur de Graisse",
-          desc: "Accompagne la sèche et la perte de poids. Disponible sans stimulants (L-Carnitine) ou thermogénique."
-        }
+        featured: false,
+        img: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80",
+        ar: { name: "إل-كارنيتين / حارق دهون", desc: "يدعم مرحلة التنشيف وخسارة الوزن؛ متوفر بخيار بدون منبهات (L-Carnitine) أو مع كافيين." },
+        fr: { name: "L-Carnitine / Brûleur de Graisse", desc: "Accompagne la sèche et la perte de poids. Disponible sans stimulants (L-Carnitine) ou thermogénique." }
       },
       {
-        id: 10,
+        id: "def-10",
         cat: "snacks",
+        featured: false,
         img: "https://images.unsplash.com/photo-1622484212850-eb596d769edc?auto=format&fit=crop&w=900&q=80",
-        ar: {
-          name: "بروتين بار وشيكر (Snacks & Shakers)",
-          desc: "سناك غني بالبروتين وشيكر عملي للخلط السريع، إضافات أساسية تسهل يومك الرياضي."
-        },
-        fr: {
-          name: "Barres Protéinées & Shakers",
-          desc: "Snacks riches en protéines et shakers pratiques pour vos mélanges au quotidien."
-        }
+        ar: { name: "بروتين بار وشيكر (Snacks & Shakers)", desc: "سناك غني بالبروتين وشيكر عملي للخلط السريع، إضافات أساسية تسهل يومك الرياضي." },
+        fr: { name: "Barres Protéinées & Shakers", desc: "Snacks riches en protéines et shakers pratiques pour vos mélanges au quotidien." }
       }
     ];
+
+    let PRODUCTS = [...DEFAULT_PRODUCTS];
 
     const UI_TEXT = {
       ar: {
@@ -584,32 +710,31 @@
         nav_featured: "المنتج الرئيسي",
         nav_products: "المنتجات",
         nav_features: "المميزات",
-        nav_contact: "تواصل معنا",
+        nav_contact: "الموقع والتواصل",
         nav_whatsapp: "اطلب عبر واتساب",
         hero_badge: "توصيل لـ 58 ولاية • للمنزل والمكتب",
         hero_title: 'وقودك الحقيقي لبناء العضلات <span class="text-brand-red">والأداء العالي</span>',
         hero_desc: "نوفر لك أهم المكملات الغذائية الأساسية لرياضة كمال الأجسام من شركات عالمية أصلية، مع خدمة استشارة وتأكيد السعر مباشرة عبر واتساب.",
         hero_cta_browse: "تصفح المنتجات",
-        hero_cta_wa: "استشارة مجانية عبر واتساب",
-        featured_badge: "★ المنتج الرئيسي • الأكثر طلباً",
+        hero_cta_map: "موقع المحل على الخريطة",
+        featured_badge: "المنتج الرئيسي • الأكثر طلباً",
         price_by_brand: "السعر حسب الشركة",
         price_by_brand_full: "السعر يختلف حسب الشركة والحجم — تواصل عبر واتساب للسعر المحدث",
-        feat_title: "واي بروتين (Whey Protein)",
-        feat_desc: "الأساس اليومي لتغطية احتياجك من البروتين، متوفر بنكهات الشوكولاتة والفانيليا بأحجام متعددة حسب الشركة.",
         click_to_expand: "اضغط لتكبير البطاقة والطلب",
-        btn_details: "عرض التفاصيل",
+        btn_details: "التفاصيل والطلب",
         trust_1_t: "منتجات أصلية",
         trust_1_d: "من شركات عالمية موثوقة",
         trust_2_t: "توصيل لكل الولايات",
         trust_2_d: "للمنزل أو المكتب (Stop Desk)",
         trust_3_t: "أسعار حسب الشركة",
         trust_3_d: "تأكيد سريع عبر واتساب",
-        trust_4_t: "استشارة رياضية",
-        trust_4_d: "اختر المكمل المناسب لهدفك",
+        trust_4_t: "استشارة وموقع واضح",
+        trust_4_d: "متوفر على خرائط Google",
         catalog_eyebrow: "المنتجات الأساسية",
         catalog_title: "اكتشف مكملاتنا الغذائية",
         catalog_sub: "اضغط على أي منتج لتكبير البطاقة ومعرفة التفاصيل وطلب السعر حسب الشركة عبر واتساب.",
         footer_about: "وجهتك للمكملات الغذائية الأصلية في الجزائر. خدمة توصيل متوفرة إلى 58 ولاية للمنزل أو المكتب.",
+        footer_map_btn: "فتح موقع المحل على Google Maps",
         footer_order: "للطلب والاستفسار",
         footer_wa_note: "استقبال الطلبات وتأكيد الأسعار حسب الشركة مباشرة عبر واتساب.",
         footer_follow: "تابعنا على مواقع التواصل",
@@ -627,32 +752,31 @@
         nav_featured: "Produit Phare",
         nav_products: "Produits",
         nav_features: "Avantages",
-        nav_contact: "Contact",
+        nav_contact: "Localisation & Contact",
         nav_whatsapp: "Commander via WhatsApp",
         hero_badge: "Livraison 58 Wilayas • Domicile & Stop Desk",
         hero_title: 'Votre carburant pour la <span class="text-brand-red">force et la performance</span>',
         hero_desc: "Les compléments alimentaires essentiels pour la musculation de marques originales, avec confirmation du prix selon la marque sur WhatsApp.",
         hero_cta_browse: "Voir les produits",
-        hero_cta_wa: "Conseil gratuit WhatsApp",
-        featured_badge: "★ Produit Phare • Best-Seller",
+        hero_cta_map: "Voir la localisation Maps",
+        featured_badge: "Produit Phare • Best-Seller",
         price_by_brand: "Prix selon la marque",
         price_by_brand_full: "Le prix varie selon la marque et le format — contactez-nous sur WhatsApp",
-        feat_title: "Whey Protein",
-        feat_desc: "La base quotidienne pour vos apports en protéines. Disponible en chocolat, vanille et plusieurs formats selon la marque.",
         click_to_expand: "Cliquez pour agrandir et commander",
-        btn_details: "Voir détails",
+        btn_details: "Détails & Commande",
         trust_1_t: "Produits Originaux",
         trust_1_d: "Marques mondiales certifiées",
         trust_2_t: "Livraison 58 Wilayas",
         trust_2_d: "À domicile ou Stop Desk",
         trust_3_t: "Prix selon la marque",
         trust_3_d: "Réponse rapide sur WhatsApp",
-        trust_4_t: "Conseil Sportif",
-        trust_4_d: "Adapté à votre objectif",
+        trust_4_t: "Localisation Claire",
+        trust_4_d: "Disponible sur Google Maps",
         catalog_eyebrow: "Les Essentiels",
         catalog_title: "Nos Compléments Alimentaires",
         catalog_sub: "Cliquez sur un produit pour agrandir la carte et demander le prix selon la marque via WhatsApp.",
         footer_about: "Votre destination pour les compléments alimentaires originaux en Algérie. Livraison 58 wilayas.",
+        footer_map_btn: "Ouvrir sur Google Maps",
         footer_order: "Commandes & Renseignements",
         footer_wa_note: "Commandes et confirmation des prix directement via WhatsApp.",
         footer_follow: "Suivez-nous",
@@ -667,9 +791,64 @@
       }
     };
 
+    async function loadProductsFromFirebase() {
+      try {
+        const snap = await getDocs(collection(db, "products"));
+        if (!snap.empty) {
+          usingFirebaseData = true;
+          PRODUCTS = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        } else {
+          usingFirebaseData = false;
+          PRODUCTS = [...DEFAULT_PRODUCTS];
+        }
+      } catch (err) {
+        console.warn("Firebase read fallback:", err.message);
+        usingFirebaseData = false;
+        PRODUCTS = [...DEFAULT_PRODUCTS];
+      }
+      renderFeaturedHero();
+      renderProducts();
+      renderAdminList();
+    }
+
     function populateWilayas() {
-      const sel = document.getElementById("orderWilaya");
-      sel.innerHTML = WILAYAS.map(w => `<option value="${w}">${w}</option>`).join("");
+      document.getElementById("orderWilaya").innerHTML = WILAYAS.map(w => `<option value="${w}">${w}</option>`).join("");
+    }
+
+    function renderFeaturedHero() {
+      const container = document.getElementById("heroFeaturedContainer");
+      // اختيار آخر منتج تم تعليمه كمنتج رئيسي (أو أول منتج إن لم يوجد)
+      const featuredList = PRODUCTS.filter(p => p.featured);
+      const feat = featuredList.length > 0 ? featuredList[featuredList.length - 1] : PRODUCTS[0];
+      if (!feat) { container.innerHTML = ""; return; }
+
+      container.innerHTML = `
+        <div onclick="window.openProductModal('${feat.id}')"
+             class="product-card cursor-pointer group relative rounded-3xl p-5 sm:p-6 bg-zinc-900/75 backdrop-blur-xl border border-brand-red/40 shadow-2xl shadow-brand-red/20">
+          <div class="absolute -top-3.5 start-6 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-brand-red text-white text-xs font-extrabold tracking-wide shadow-lg">
+            <i class="ph-fill ph-star"></i>
+            <span>${UI_TEXT[currentLang].featured_badge}</span>
+          </div>
+          <div class="relative overflow-hidden rounded-2xl bg-zinc-950/90 aspect-[4/3] mb-5 flex items-center justify-center">
+            <img src="${feat.img}" alt="${feat[currentLang]?.name || feat.ar.name}"
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+            <span class="absolute bottom-3 start-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-black/70 backdrop-blur-md border border-white/15 text-xs font-bold text-zinc-200">
+              <i class="ph-fill ph-tag text-brand-red"></i>
+              ${UI_TEXT[currentLang].price_by_brand}
+            </span>
+          </div>
+          <h2 class="text-2xl font-black text-white mb-2 group-hover:text-brand-red transition">${feat[currentLang]?.name || feat.ar.name}</h2>
+          <p class="text-sm text-zinc-300 leading-relaxed mb-5">${feat[currentLang]?.desc || feat.ar.desc}</p>
+          <div class="flex items-center justify-between pt-4 border-t border-white/10">
+            <span class="text-xs sm:text-sm font-bold text-zinc-300">${UI_TEXT[currentLang].click_to_expand}</span>
+            <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-red text-white text-xs sm:text-sm font-bold group-hover:bg-brand-redHover transition">
+              <span>${UI_TEXT[currentLang].btn_details}</span>
+              <i class="card-arrow ph-bold ${currentLang === 'ar' ? 'ph-arrow-left' : 'ph-arrow-right'} transition-transform duration-300"></i>
+            </span>
+          </div>
+        </div>
+      `;
     }
 
     function renderCategories() {
@@ -677,48 +856,50 @@
       wrap.innerHTML = CATEGORIES.map(c => {
         const active = c.id === currentCategory;
         return `
-          <button onclick="setCategory('${c.id}')"
-            class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition ${
+          <button onclick="window.setCategory('${c.id}')"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition ${
               active
                 ? 'bg-brand-red border-brand-red text-white shadow-lg shadow-brand-red/30'
                 : 'bg-white/5 border-white/10 text-zinc-300 hover:bg-white/10 hover:text-white'
             }">
-            ${c[currentLang]}
+            <i class="ph-bold ${c.icon} text-sm"></i>
+            <span>${c[currentLang]}</span>
           </button>`;
       }).join("");
     }
 
     function renderProducts() {
       const grid = document.getElementById("productsGrid");
-      const list = currentCategory === "all"
-        ? PRODUCTS
-        : PRODUCTS.filter(p => p.cat === currentCategory);
-
+      const list = currentCategory === "all" ? PRODUCTS : PRODUCTS.filter(p => p.cat === currentCategory);
       grid.innerHTML = list.map(p => {
-        const catObj = CATEGORIES.find(c => c.id === p.cat);
+        const catObj = CATEGORIES.find(c => c.id === p.cat) || CATEGORIES[0];
+        const title = p[currentLang]?.name || p.ar.name;
+        const desc = p[currentLang]?.desc || p.ar.desc;
         return `
-          <article onclick="openProductModal(${p.id})"
+          <article onclick="window.openProductModal('${p.id}')"
                    class="product-card cursor-pointer rounded-3xl overflow-hidden flex flex-col">
             <div class="relative aspect-[4/3] overflow-hidden bg-zinc-950">
-              <img src="${p.img}" alt="${p[currentLang].name}"
-                   class="w-full h-full object-cover transition duration-500 hover:scale-110" />
+              <img src="${p.img}" alt="${title}" class="w-full h-full object-cover transition duration-500 hover:scale-110" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#121216] via-transparent to-transparent"></div>
-              <span class="absolute top-3 start-3 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[11px] font-extrabold text-white">
+              <span class="absolute top-3 start-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[11px] font-extrabold text-white">
+                <i class="ph-bold ${catObj.icon} text-brand-red"></i>
                 ${catObj[currentLang]}
               </span>
-              ${p.featured ? `<span class="absolute top-3 end-3 px-2.5 py-1 rounded-full bg-brand-red text-[10px] font-black text-white">★</span>` : ""}
+              ${p.featured ? `<span class="absolute top-3 end-3 w-7 h-7 rounded-full bg-brand-red text-white flex items-center justify-center shadow-lg"><i class="ph-fill ph-star text-xs"></i></span>` : ""}
             </div>
-
             <div class="p-5 sm:p-6 flex flex-col flex-1 justify-between">
               <div>
-                <h3 class="text-lg sm:text-xl font-black text-white mb-2">${p[currentLang].name}</h3>
-                <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed line-clamp-2 mb-5">${p[currentLang].desc}</p>
+                <h3 class="text-lg sm:text-xl font-black text-white mb-2">${title}</h3>
+                <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed line-clamp-2 mb-5">${desc}</p>
               </div>
-
               <div class="flex items-center justify-between pt-4 border-t border-white/10">
-                <span class="text-xs font-extrabold text-brand-red">${UI_TEXT[currentLang].price_by_brand}</span>
-                <span class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-brand-red text-white text-xs font-bold transition">
-                  ${UI_TEXT[currentLang].btn_details}
+                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-brand-red">
+                  <i class="ph-fill ph-tag"></i>
+                  ${UI_TEXT[currentLang].price_by_brand}
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-brand-red text-white text-xs font-bold transition">
+                  <span>${UI_TEXT[currentLang].btn_details}</span>
+                  <i class="card-arrow ph-bold ${currentLang === 'ar' ? 'ph-arrow-left' : 'ph-arrow-right'} transition-transform duration-300"></i>
                 </span>
               </div>
             </div>
@@ -727,82 +908,224 @@
       }).join("");
     }
 
-    function setCategory(id) {
-      currentCategory = id;
-      renderCategories();
-      renderProducts();
+    function renderAdminList() {
+      const seedBox = document.getElementById("seedBox");
+      const listWrap = document.getElementById("adminProductsList");
+      const countEl = document.getElementById("adminCount");
+      if (!listWrap) return;
+
+      seedBox.classList.toggle("hidden", usingFirebaseData);
+      countEl.textContent = usingFirebaseData ? PRODUCTS.length : 0;
+
+      if (!usingFirebaseData) {
+        listWrap.innerHTML = `<p class="text-xs text-zinc-500 text-center py-4">اضغط على زر الاستيراد بالأعلى أو أضف أول منتج جديد.</p>`;
+        return;
+      }
+
+      listWrap.innerHTML = PRODUCTS.map(p => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-zinc-900 border border-white/10">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${p.img}" class="w-12 h-12 rounded-xl object-cover bg-zinc-950 shrink-0" />
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-white truncate">${p.featured ? '★ ' : ''}${p.ar?.name || ''}</div>
+              <div class="text-[11px] text-zinc-400">${p.cat}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="window.editProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white">تعديل</button>
+            <button onclick="window.deleteProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-600 text-xs font-bold text-red-300 hover:text-white">حذف</button>
+          </div>
+        </div>
+      `).join("");
     }
 
-    function openProductModal(id) {
-      activeProduct = PRODUCTS.find(p => p.id === id);
+    window.setCategory = (id) => { currentCategory = id; renderCategories(); renderProducts(); };
+
+    window.openProductModal = (id) => {
+      activeProduct = PRODUCTS.find(p => String(p.id) === String(id));
       if (!activeProduct) return;
-      const catObj = CATEGORIES.find(c => c.id === activeProduct.cat);
-
+      const catObj = CATEGORIES.find(c => c.id === activeProduct.cat) || CATEGORIES[0];
       document.getElementById("modalImg").src = activeProduct.img;
-      document.getElementById("modalCategory").textContent = catObj[currentLang];
-      document.getElementById("modalTitle").textContent = activeProduct[currentLang].name;
-      document.getElementById("modalDesc").textContent = activeProduct[currentLang].desc;
-
+      document.getElementById("modalCategory").innerHTML = `<i class="ph-bold ${catObj.icon}"></i><span>${catObj[currentLang]}</span>`;
+      document.getElementById("modalTitle").textContent = activeProduct[currentLang]?.name || activeProduct.ar.name;
+      document.getElementById("modalDesc").textContent = activeProduct[currentLang]?.desc || activeProduct.ar.desc;
       const modal = document.getElementById("productModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
+      modal.classList.remove("hidden"); modal.classList.add("flex");
       document.body.style.overflow = "hidden";
-    }
+      trackPixel("ViewContent", { content_name: activeProduct.ar.name, content_category: activeProduct.cat });
+    };
 
-    function closeProductModal() {
+    window.closeProductModal = () => {
       const modal = document.getElementById("productModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
+      modal.classList.add("hidden"); modal.classList.remove("flex");
       document.body.style.overflow = "";
-    }
+    };
 
-    function sendWhatsAppOrder() {
+    window.sendWhatsAppOrder = () => {
       if (!activeProduct) return;
       const wilaya = document.getElementById("orderWilaya").value;
       const deliveryVal = document.querySelector('input[name="deliveryType"]:checked').value;
       const note = document.getElementById("orderNote").value.trim();
-
       const deliveryText = currentLang === "ar"
         ? (deliveryVal === "home" ? "للمنزل" : "للمكتب (Stop Desk)")
         : (deliveryVal === "home" ? "À domicile" : "Stop Desk (Bureau)");
 
-      let msg = "";
-      if (currentLang === "ar") {
-        msg = `السلام عليكم Imad Nutrition،%0Aأريد الاستفسار عن السعر والطلب:%0A- المنتج: ${activeProduct.ar.name}%0A- الولاية: ${wilaya}%0A- التوصيل: ${deliveryText}`;
-        if (note) msg += `%0A- ملاحظة (الشركة/النكهة): ${note}`;
-      } else {
-        msg = `Bonjour Imad Nutrition,%0AJe souhaite connaître le prix et commander :%0A- Produit : ${activeProduct.fr.name}%0A- Wilaya : ${wilaya}%0A- Livraison : ${deliveryText}`;
-        if (note) msg += `%0A- Note (Marque/Saveur) : ${note}`;
-      }
+      trackPixel("Lead", { content_name: activeProduct.ar.name, content_category: activeProduct.cat });
+
+      let msg = currentLang === "ar"
+        ? `السلام عليكم Imad Nutrition،%0Aأريد الاستفسار عن السعر والطلب:%0A- المنتج: ${activeProduct.ar.name}%0A- الولاية: ${wilaya}%0A- التوصيل: ${deliveryText}${note ? `%0A- ملاحظة (الشركة/النكهة): ${note}` : ''}`
+        : `Bonjour Imad Nutrition,%0AJe souhaite connaître le prix et commander :%0A- Produit : ${activeProduct.fr?.name || activeProduct.ar.name}%0A- Wilaya : ${wilaya}%0A- Livraison : ${deliveryText}${note ? `%0A- Note (Marque/Saveur) : ${note}` : ''}`;
 
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
-    }
+    };
+
+    window.toggleLanguage = () => {
+      currentLang = currentLang === "ar" ? "fr" : "ar";
+      applyLanguage();
+    };
 
     function applyLanguage() {
       const root = document.getElementById("htmlRoot");
       root.lang = currentLang;
       root.dir = currentLang === "ar" ? "rtl" : "ltr";
-      document.getElementById("langToggle").textContent = currentLang === "ar" ? "FR" : "AR";
-
+      document.getElementById("langLabel").textContent = currentLang === "ar" ? "FR" : "AR";
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
         if (UI_TEXT[currentLang][key]) el.innerHTML = UI_TEXT[currentLang][key];
       });
-
       document.getElementById("orderNote").placeholder =
         currentLang === "ar" ? "مثلاً: Optimum Nutrition - شوكولاتة" : "Ex: Optimum Nutrition - Chocolat";
-
       renderCategories();
+      renderFeaturedHero();
       renderProducts();
     }
 
-    function toggleLanguage() {
-      currentLang = currentLang === "ar" ? "fr" : "ar";
-      applyLanguage();
-    }
+    // إدارة المتجر (Admin)
+    window.openAdmin = () => {
+      const modal = document.getElementById("adminModal");
+      modal.classList.remove("hidden"); modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    };
+    window.closeAdmin = () => {
+      const modal = document.getElementById("adminModal");
+      modal.classList.add("hidden"); modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      document.getElementById("adminLoginView").classList.toggle("hidden", !!user);
+      document.getElementById("adminDashboardView").classList.toggle("hidden", !user);
+      if (user) {
+        document.getElementById("adminUserLabel").textContent = user.email;
+        renderAdminList();
+      }
+    });
+
+    window.adminLogin = async () => {
+      const email = document.getElementById("adminEmail").value.trim();
+      const pass = document.getElementById("adminPassword").value;
+      const errBox = document.getElementById("adminAuthError");
+      errBox.classList.add("hidden");
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (e) {
+        errBox.textContent = "خطأ في البريد الإلكتروني أو كلمة المرور.";
+        errBox.classList.remove("hidden");
+      }
+    };
+
+    window.adminLogout = async () => { await signOut(auth); };
+
+    window.resetAdminForm = () => {
+      document.getElementById("adminProductForm").reset();
+      document.getElementById("editDocId").value = "";
+      document.getElementById("adminFormTitle").textContent = "إضافة منتج جديد";
+      document.getElementById("adminSaveBtn").textContent = "حفظ المنتج في المتجر";
+    };
+
+    window.editProduct = (id) => {
+      const p = PRODUCTS.find(x => String(x.id) === String(id));
+      if (!p) return;
+      document.getElementById("editDocId").value = p.id;
+      document.getElementById("pCat").value = p.cat;
+      document.getElementById("pImg").value = p.img;
+      document.getElementById("pNameAr").value = p.ar?.name || "";
+      document.getElementById("pNameFr").value = p.fr?.name || "";
+      document.getElementById("pDescAr").value = p.ar?.desc || "";
+      document.getElementById("pDescFr").value = p.fr?.desc || "";
+      document.getElementById("pFeatured").checked = !!p.featured;
+      document.getElementById("adminFormTitle").textContent = "تعديل المنتج";
+      document.getElementById("adminSaveBtn").textContent = "تحديث المنتج";
+      document.getElementById("adminModal").scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.saveProduct = async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("editDocId").value;
+      const btn = document.getElementById("adminSaveBtn");
+      const originalText = editId ? "تحديث المنتج" : "حفظ المنتج في المتجر";
+      btn.disabled = true;
+      btn.textContent = "جاري الحفظ...";
+
+      const data = {
+        cat: document.getElementById("pCat").value,
+        img: document.getElementById("pImg").value.trim(),
+        featured: document.getElementById("pFeatured").checked,
+        ar: {
+          name: document.getElementById("pNameAr").value.trim(),
+          desc: document.getElementById("pDescAr").value.trim()
+        },
+        fr: {
+          name: document.getElementById("pNameFr").value.trim() || document.getElementById("pNameAr").value.trim(),
+          desc: document.getElementById("pDescFr").value.trim() || document.getElementById("pDescAr").value.trim()
+        },
+        updatedAt: serverTimestamp()
+      };
+
+      try {
+        if (editId && usingFirebaseData) {
+          await updateDoc(doc(db, "products", editId), data);
+        } else {
+          await addDoc(collection(db, "products"), data);
+        }
+        window.resetAdminForm();
+        await loadProductsFromFirebase();
+      } catch (err) {
+        alert("تعذر الحفظ: تأكد من قواعد Firestore Rules وتفعيل حسابك.");
+        btn.textContent = originalText;
+      } finally {
+        btn.disabled = false;
+        if (btn.textContent === "جاري الحفظ...") btn.textContent = originalText;
+      }
+    };
+
+    window.deleteProduct = async (id) => {
+      if (!confirm("هل أنت متأكد من حذف هذا المنتج نهائياً؟")) return;
+      try {
+        await deleteDoc(doc(db, "products", id));
+        await loadProductsFromFirebase();
+      } catch (err) {
+        alert("تعذر الحذف.");
+      }
+    };
+
+    window.seedDefaultProducts = async () => {
+      if (!confirm("هل تريد استيراد الـ 10 منتجات الأساسية إلى قاعدة بياناتك؟")) return;
+      for (const p of DEFAULT_PRODUCTS) {
+        await addDoc(collection(db, "products"), {
+          cat: p.cat, img: p.img, featured: p.featured, ar: p.ar, fr: p.fr, updatedAt: serverTimestamp()
+        });
+      }
+      await loadProductsFromFirebase();
+    };
 
     populateWilayas();
     applyLanguage();
+    loadProductsFromFirebase();
+
+    if (window.location.hash === "#admin") {
+      window.openAdmin();
+    }
   </script>
 </body>
 </html>
